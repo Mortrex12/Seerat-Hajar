@@ -1,0 +1,10 @@
+# Training environment (GPU). Install torch for your CUDA version first: https://pytorch.org
+torch>=2.4
+transformers>=4.46
+peft>=0.13
+accelerate>=1.0
+soundfile>=0.12
+numpy>=1.26
+jiwer>=3.0
+faster-whisper>=1.1
+ctranslate2>=4.5

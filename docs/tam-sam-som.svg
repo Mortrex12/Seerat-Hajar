@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@600;700&amp;display=swap');
+      .font-brand { font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', 'Tahoma', sans-serif; }
+      .font-ar { font-family: 'IBM Plex Sans Arabic', 'Tahoma', 'Segoe UI', sans-serif; }
+      .font-en { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif; }
+    </style>
+
+    <!-- Warm sand background gradient -->
+    <linearGradient id="bg-sand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF9F3" />
+      <stop offset="55%" stop-color="#F7F2E8" />
+      <stop offset="100%" stop-color="#EFE7D6" />
+    </linearGradient>
+
+    <!-- Subtle ambient glow -->
+    <radialGradient id="ambient-glow" cx="28%" cy="58%" r="46%">
+      <stop offset="0%" stop-color="#E9A83C" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#F7F2E8" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Circle gradients -->
+    <linearGradient id="grad-tam" x1="20%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#D65345" />
+      <stop offset="100%" stop-color="#B63C30" />
+    </linearGradient>
+
+    <linearGradient id="grad-sam" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#F3B74B" />
+      <stop offset="100%" stop-color="#DF9522" />
+    </linearGradient>
+
+    <linearGradient id="grad-som" x1="25%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#25664C" />
+      <stop offset="100%" stop-color="#194433" />
+    </linearGradient>
+
+    <!-- Soft drop shadow for nested circles -->
+    <filter id="circle-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1D2320" flood-opacity="0.13" />
+    </filter>
+    <filter id="inner-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="-3" stdDeviation="10" flood-color="#1D2320" flood-opacity="0.15" />
+    </filter>
+
+    <!-- Subtle heritage pattern -->
+    <pattern id="ahsa-dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="17" cy="17" r="1" fill="#8A4B1D" fill-opacity="0.06" />
+    </pattern>
+
+    <!-- Arrow markers -->
+    <marker id="arrow-tam" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#C44336" />
+    </marker>
+    <marker id="arrow-sam" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#C97D12" />
+    </marker>
+    <marker id="arrow-som" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#1F4D3A" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="900" fill="url(#bg-sand)" />
+  <rect width="1440" height="900" fill="url(#ahsa-dots)" />
+  <rect width="1440" height="900" fill="url(#ambient-glow)" />
+
+  <!-- Subtle outer frame -->
+  <rect x="28" y="28" width="1384" height="844" rx="24" fill="none" stroke="#E4DDD0" stroke-width="1.5" />
+
+  <!-- Top-Left Brand Lockup (سيرة هجر) -->
+  <g transform="translate(74, 58)">
+    <rect width="62" height="62" rx="14" fill="#1F4D3A" />
+    <path d="M31 50V25" stroke="#E9C27A" stroke-width="3.8" stroke-linecap="round" />
+    <path d="M31 25c-5.8-7.7-15.5-7.7-19.3-3.8 5.8-1 12.5 1 19.3 3.8zm0 0c5.8-7.7 15.5-7.7 19.3-3.8-5.8-1-12.5 1-19.3 3.8zm0 0c-2.9-8.7-1-14.5 3.9-17.4-1.9 5.8-2.9 10.6-3.9 17.4zm0 0c-6.8-3.8-12.5-2.9-15.5 1.9 4.8-1.9 9.7-2.9 15.5-1.9zm0 0c6.8-3.8 12.5-2.9 15.5 1.9-4.8-1.9-9.7-2.9-15.5-1.9z" fill="#E9C27A" />
+    <circle cx="31" cy="52" r="3.8" fill="#F4A63A" />
+
+    <text x="78" y="28" class="font-brand" font-size="28" font-weight="700" fill="#1F4D3A">سيرة هجر</text>
+    <text x="78" y="48" class="font-en" font-size="12" font-weight="600" letter-spacing="1.8" fill="#7C867F">SEERAT HAJAR</text>
+    <g transform="translate(78, 62)">
+      <circle cx="4.5" cy="0" r="4.5" fill="#C44336" />
+      <circle cx="20.5" cy="0" r="4.5" fill="#E9A83C" />
+      <circle cx="36.5" cy="0" r="4.5" fill="#1F4D3A" />
+      <circle cx="52.5" cy="0" r="4.5" fill="#8A4B1D" />
+    </g>
+  </g>
+
+  <!-- Header Title -->
+  <g text-anchor="middle">
+    <text x="720" y="132" class="font-en" font-size="38" font-weight="700" fill="#1F4D3A" letter-spacing="0.4">TAM, SAM and SOM</text>
+    <text x="720" y="172" class="font-ar" font-size="21" font-weight="600" fill="#4F5A54">تحليل حجم السوق المستهدف لمنصة «سيرة هجر»</text>
+    <line x1="650" y1="192" x2="790" y2="192" stroke="#E9A83C" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Nested Circles (Left Side, Bottom-Aligned) -->
+  <g filter="url(#circle-shadow)">
+    <circle cx="380" cy="515" r="255" fill="url(#grad-tam)" />
+    <circle cx="380" cy="515" r="253.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" />
+
+    <circle cx="380" cy="576" r="192" fill="url(#grad-sam)" filter="url(#inner-shadow)" />
+    <circle cx="380" cy="576" r="190.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" />
+
+    <circle cx="380" cy="634" r="131" fill="url(#grad-som)" filter="url(#inner-shadow)" />
+    <circle cx="380" cy="634" r="129.5" fill="none" stroke="#F6E3BD" stroke-opacity="0.45" stroke-width="2" />
+  </g>
+
+  <!-- Circle Labels -->
+  <g text-anchor="middle" fill="#FFFFFF" class="font-en" font-weight="700">
+    <text x="380" y="336" font-size="34" letter-spacing="1.5">TAM</text>
+    <text x="380" y="458" font-size="34" letter-spacing="1.5">SAM</text>
+    <text x="380" y="644" font-size="36" letter-spacing="1.5" fill="#F6E3BD">SOM</text>
+  </g>
+
+  <!-- Connecting Pointers -->
+  <g stroke-width="3" stroke-linecap="round">
+    <circle cx="551" cy="326" r="5.5" fill="#C44336" stroke="#FCF9F3" stroke-width="2" />
+    <line x1="556" y1="326" x2="698" y2="326" stroke="#C44336" marker-end="url(#arrow-tam)" />
+
+    <circle cx="557" cy="502" r="5.5" fill="#C97D12" stroke="#FCF9F3" stroke-width="2" />
+    <line x1="562" y1="502" x2="698" y2="502" stroke="#C97D12" marker-end="url(#arrow-sam)" />
+
+    <circle cx="503" cy="678" r="5.5" fill="#1F4D3A" stroke="#FCF9F3" stroke-width="2" />
+    <line x1="508" y1="678" x2="698" y2="678" stroke="#1F4D3A" marker-end="url(#arrow-som)" />
+  </g>
+
+  <!-- Right Column Labels (Arabic + English + Seerat Hajar Scope) -->
+  <g transform="translate(1035, 300)" text-anchor="middle">
+    <text x="0" y="0" class="font-ar" font-size="25" font-weight="700" fill="#C44336" direction="rtl">
+      إجمالي السوق للتراث الرقمي والتاريخ الشفهي
+    </text>
+    <text x="0" y="34" class="font-en" font-size="20" font-weight="700" fill="#C44336">
+      Total Addressable Market
+    </text>
+    <text x="0" y="64" class="font-ar" font-size="16" font-weight="500" fill="#4F5A54" direction="rtl">
+      هيئات التراث والمتاحف ومشاريع أرشفة اللهجات والسياحة الثقافية عربياً وعالمياً
+    </text>
+  </g>
+
+  <line x1="775" y1="414" x2="1295" y2="414" stroke="#E4DDD0" stroke-width="1.5" stroke-dasharray="4 6" />
+
+  <g transform="translate(1035, 476)" text-anchor="middle">
+    <text x="0" y="0" class="font-ar" font-size="25" font-weight="700" fill="#C97D12" direction="rtl">
+      السوق المتاح للخدمة في المملكة والخليج
+    </text>
+    <text x="0" y="34" class="font-en" font-size="20" font-weight="700" fill="#C97D12">
+      Serviceable Addressable Market
+    </text>
+    <text x="0" y="64" class="font-ar" font-size="16" font-weight="500" fill="#4F5A54" direction="rtl">
+      مواقع اليونسكو، المتاحف الإقليمية، ومراكز الأبحاث والجهات التراثية السعودية والخليجية
+    </text>
+  </g>
+
+  <line x1="775" y1="590" x2="1295" y2="590" stroke="#E4DDD0" stroke-width="1.5" stroke-dasharray="4 6" />
+
+  <g transform="translate(1035, 652)" text-anchor="middle">
+    <text x="0" y="0" class="font-ar" font-size="25" font-weight="700" fill="#1F4D3A" direction="rtl">
+      السوق الفعلي القابل للاستحواذ — واحة الأحساء
+    </text>
+    <text x="0" y="34" class="font-en" font-size="20" font-weight="700" fill="#1F4D3A">
+      Serviceable Obtainable Market
+    </text>
+    <text x="0" y="64" class="font-ar" font-size="16" font-weight="500" fill="#4F5A54" direction="rtl">
+      12 مكوّناً تراثياً في واحة الأحساء عبر سفراء التراث (30–50 ساعة توثيق في المرحلة الأولى)
+    </text>
+  </g>
+
+  <!-- Footer Note -->
+  <g transform="translate(720, 840)" text-anchor="middle">
+    <rect x="-410" y="-22" width="820" height="36" rx="18" fill="#EFE7D6" stroke="#E4DDD0" stroke-width="1" />
+    <text x="0" y="1" class="font-ar" font-size="14" font-weight="500" fill="#4F5A54" direction="rtl">
+      سيرة هجر — توثيق صوتي بالذكاء الاصطناعي وخريطة ثقافية مُصدَّرة بمعيار CIDOC-CRM (ISO 21127)
+    </text>
+  </g>
+</svg>

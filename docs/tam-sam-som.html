@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سيرة هجر — TAM, SAM and SOM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --palm: #1f4d3a;
+        --palm-2: #25664c;
+        --gold: #e9a83c;
+        --gold-dark: #c97d12;
+        --gold-soft: #f6e3bd;
+        --terra: #c44336;
+        --date: #8a4b1d;
+        --sand: #f7f2e8;
+        --ink: #1d2320;
+        --ink-2: #4f5a54;
+        --ink-3: #7c867f;
+        --line: #e4ddd0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #ebe3d3;
+        font-family: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+      }
+
+      .slide {
+        position: relative;
+        width: 1440px;
+        height: 900px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 28% 58%, rgba(233, 168, 60, 0.11), transparent 46%),
+          radial-gradient(rgba(138, 75, 29, 0.06) 1px, transparent 1px),
+          linear-gradient(135deg, #fcf9f3 0%, #f7f2e8 55%, #efe7d6 100%);
+        background-size: 100% 100%, 34px 34px, 100% 100%;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 28px;
+        border: 1.5px solid var(--line);
+        border-radius: 24px;
+        pointer-events: none;
+      }
+
+      /* Brand lockup on top-left to mirror the reference balance */
+      .brand-lockup {
+        position: absolute;
+        top: 58px;
+        left: 74px;
+        direction: ltr;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand-icon {
+        width: 62px;
+        height: 62px;
+        flex-shrink: 0;
+        filter: drop-shadow(0 6px 14px rgba(31, 77, 58, 0.18));
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand-ar {
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--palm);
+        line-height: 1.1;
+      }
+
+      .brand-en {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1.8px;
+        color: var(--ink-3);
+        margin-top: 2px;
+      }
+
+      .brand-dots {
+        display: flex;
+        gap: 7px;
+        margin-top: 8px;
+      }
+
+      .brand-dots span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+
+      /* Title */
+      .header {
+        position: absolute;
+        top: 98px;
+        left: 0;
+        right: 0;
+        text-align: center;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 38px;
+        font-weight: 700;
+        color: var(--palm);
+        letter-spacing: 0.4px;
+        direction: ltr;
+      }
+
+      .header p {
+        margin: 6px 0 14px;
+        font-size: 21px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+
+      .header-accent {
+        width: 140px;
+        height: 3.5px;
+        margin: 0 auto;
+        border-radius: 999px;
+        background: var(--gold);
+      }
+
+      /* Diagram Canvas (LTR geometry for exact left circles -> right labels) */
+      .diagram {
+        position: absolute;
+        inset: 0;
+        direction: ltr;
+      }
+
+      .diagram-svg {
+        position: absolute;
+        inset: 0;
+        width: 1440px;
+        height: 900px;
+      }
+
+      /* Text Labels Column */
+      .labels-col {
+        position: absolute;
+        top: 245px;
+        left: 718px;
+        width: 635px;
+        height: 515px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        direction: rtl;
+        text-align: center;
+      }
+
+      .tier {
+        padding: 12px 18px;
+        border-radius: 16px;
+      }
+
+      .tier-ar {
+        font-size: 25px;
+        font-weight: 700;
+        line-height: 1.35;
+        margin: 0;
+      }
+
+      .tier-en {
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin: 4px 0 6px;
+        direction: ltr;
+      }
+
+      .tier-desc {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .tier-tam .tier-ar,
+      .tier-tam .tier-en {
+        color: var(--terra);
+      }
+
+      .tier-sam .tier-ar,
+      .tier-sam .tier-en {
+        color: var(--gold-dark);
+      }
+
+      .tier-som .tier-ar,
+      .tier-som .tier-en {
+        color: var(--palm);
+      }
+
+      .divider {
+        height: 1px;
+        width: 82%;
+        margin: 0 auto;
+        border-top: 1.5px dashed var(--line);
+      }
+
+      /* Footer */
+      .footer {
+        position: absolute;
+        bottom: 52px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      .footer-pill {
+        background: #efe7d6;
+        border: 1px solid var(--line);
+        color: var(--ink-2);
+        font-size: 14px;
+        font-weight: 500;
+        padding: 7px 26px;
+        border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="slide" id="slide">
+      <div class="frame"></div>
+
+      <!-- Logo -->
+      <div class="brand-lockup">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="14" fill="#1f4d3a" />
+          <path d="M32 52V26" stroke="#e9c27a" stroke-width="4" stroke-linecap="round" />
+          <path
+            d="M32 26c-6-8-16-8-20-4 6-1 13 1 20 4zm0 0c6-8 16-8 20-4-6-1-13 1-20 4zm0 0c-3-9-1-15 4-18-2 6-3 11-4 18zm0 0c-7-4-13-3-16 2 5-2 10-3 16-2zm0 0c7-4 13-3 16 2-5-2-10-3-16-2z"
+            fill="#e9c27a"
+          />
+          <circle cx="32" cy="54" r="4" fill="#f4a63a" />
+        </svg>
+        <div class="brand-text">
+          <div class="brand-ar">سيرة هجر</div>
+          <div class="brand-en">SEERAT HAJAR</div>
+          <div class="brand-dots">
+            <span style="background: #c44336"></span>
+            <span style="background: #e9a83c"></span>
+            <span style="background: #1f4d3a"></span>
+            <span style="background: #8a4b1d"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <header class="header">
+        <h1>TAM, SAM and SOM</h1>
+        <p>تحليل حجم السوق المستهدف لمنصة «سيرة هجر»</p>
+        <div class="header-accent"></div>
+      </header>
+
+      <!-- Nested Circles & Connecting Arrows -->
+      <div class="diagram">
+        <svg class="diagram-svg" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad-tam" x1="20%" y1="10%" x2="85%" y2="95%">
+              <stop offset="0%" stop-color="#D65345" />
+              <stop offset="100%" stop-color="#B63C30" />
+            </linearGradient>
+            <linearGradient id="grad-sam" x1="25%" y1="10%" x2="80%" y2="95%">
+              <stop offset="0%" stop-color="#F3B74B" />
+              <stop offset="100%" stop-color="#DF9522" />
+            </linearGradient>
+            <linearGradient id="grad-som" x1="25%" y1="10%" x2="85%" y2="95%">
+              <stop offset="0%" stop-color="#25664C" />
+              <stop offset="100%" stop-color="#194433" />
+            </linearGradient>
+            <filter id="circle-shadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1D2320" flood-opacity="0.13" />
+            </filter>
+            <filter id="inner-shadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="-3" stdDeviation="10" flood-color="#1D2320" flood-opacity="0.15" />
+            </filter>
+            <marker id="arrow-tam" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 1 2 L 10 6 L 1 10 z" fill="#C44336" />
+            </marker>
+            <marker id="arrow-sam" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 1 2 L 10 6 L 1 10 z" fill="#C97D12" />
+            </marker>
+            <marker id="arrow-som" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 1 2 L 10 6 L 1 10 z" fill="#1F4D3A" />
+            </marker>
+          </defs>
+
+          <!-- Nested Bottom-Aligned Circles -->
+          <g filter="url(#circle-shadow)">
+            <circle cx="380" cy="515" r="255" fill="url(#grad-tam)" />
+            <circle cx="380" cy="515" r="253.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" />
+
+            <circle cx="380" cy="576" r="192" fill="url(#grad-sam)" filter="url(#inner-shadow)" />
+            <circle cx="380" cy="576" r="190.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" />
+
+            <circle cx="380" cy="634" r="131" fill="url(#grad-som)" filter="url(#inner-shadow)" />
+            <circle cx="380" cy="634" r="129.5" fill="none" stroke="#F6E3BD" stroke-opacity="0.45" stroke-width="2" />
+          </g>
+
+          <!-- Circle Labels -->
+          <g text-anchor="middle" font-family="'IBM Plex Sans Arabic', sans-serif" font-weight="700" fill="#FFFFFF">
+            <text x="380" y="336" font-size="34" letter-spacing="1.5">TAM</text>
+            <text x="380" y="458" font-size="34" letter-spacing="1.5">SAM</text>
+            <text x="380" y="644" font-size="36" letter-spacing="1.5" fill="#F6E3BD">SOM</text>
+          </g>
+
+          <!-- Arrows aligned to each tier center -->
+          <g stroke-width="3" stroke-linecap="round">
+            <!-- TAM (y = 326 -> x = 380 + sqrt(255^2 - (326-515)^2) = 551.2) -->
+            <circle cx="551" cy="326" r="5.5" fill="#C44336" stroke="#FCF9F3" stroke-width="2" />
+            <line x1="556" y1="326" x2="698" y2="326" stroke="#C44336" marker-end="url(#arrow-tam)" />
+
+            <!-- SAM (y = 502 -> x = 380 + sqrt(192^2 - (502-576)^2) = 557.2) -->
+            <circle cx="557" cy="502" r="5.5" fill="#C97D12" stroke="#FCF9F3" stroke-width="2" />
+            <line x1="562" y1="502" x2="698" y2="502" stroke="#C97D12" marker-end="url(#arrow-sam)" />
+
+            <!-- SOM (y = 678 -> x = 380 + sqrt(131^2 - (678-634)^2) = 503.4) -->
+            <circle cx="503" cy="678" r="5.5" fill="#1F4D3A" stroke="#FCF9F3" stroke-width="2" />
+            <line x1="508" y1="678" x2="698" y2="678" stroke="#1F4D3A" marker-end="url(#arrow-som)" />
+          </g>
+        </svg>
+
+        <!-- Right Text Column -->
+        <section class="labels-col">
+          <div class="tier tier-tam">
+            <h2 class="tier-ar">إجمالي السوق للتراث الرقمي والتاريخ الشفهي</h2>
+            <div class="tier-en">Total Addressable Market</div>
+            <p class="tier-desc">
+              هيئات التراث والمتاحف ومشاريع أرشفة اللهجات والسياحة الثقافية عربياً وعالمياً
+            </p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="tier tier-sam">
+            <h2 class="tier-ar">السوق المتاح للخدمة في المملكة والخليج</h2>
+            <div class="tier-en">Serviceable Addressable Market</div>
+            <p class="tier-desc">
+              مواقع اليونسكو، المتاحف الإقليمية، ومراكز الأبحاث والجهات التراثية السعودية والخليجية
+            </p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="tier tier-som">
+            <h2 class="tier-ar">السوق الفعلي القابل للاستحواذ — واحة الأحساء</h2>
+            <div class="tier-en">Serviceable Obtainable Market</div>
+            <p class="tier-desc">
+              12 مكوّناً تراثياً في واحة الأحساء عبر سفراء التراث (30–50 ساعة توثيق في المرحلة الأولى)
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-pill">
+          سيرة هجر — توثيق صوتي بالذكاء الاصطناعي وخريطة ثقافية مُصدَّرة بمعيار CIDOC-CRM (ISO 21127)
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>سيرة هجر — عرض هاكاثون الأحساء للذكاء الاصطناعي</title>
+<style>
+  @page { size: 960px 540px; margin: 0; }
+  :root {
+    --navy: #194992;
+    --teal: #2c8b8b;
+    --orange: #ec8021;
+    --grey: #666666;
+    --box: #f8f8f8;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: 'Segoe UI', Arial, Tahoma, sans-serif; color: #000; }
+  .slide {
+    position: relative;
+    width: 960px;
+    height: 540px;
+    overflow: hidden;
+    background: url(assets/bg-content.jpg) 0 0 / 960px 540px no-repeat;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide.cover { background-image: url(assets/bg-cover.jpg); }
+  body.single .slide { display: none; }
+  body.single .slide.show { display: block; }
+
+  .label { position: absolute; right: 80px; top: 72px; font-size: 24px; color: var(--orange); }
+  .title { position: absolute; right: 80px; top: 104px; font-size: 28px; color: var(--navy); }
+  .pn {
+    position: absolute; left: 862px; top: 476px; width: 30px;
+    text-align: center; font: bold 20px 'Segoe UI', Arial, sans-serif; color: #fff;
+  }
+  .abs { position: absolute; }
+  b, strong { font-weight: bold; }
+
+  /* cover */
+  .cover-title { position: absolute; top: 196px; left: 0; right: 0; text-align: center; font-size: 60px; color: var(--orange); }
+  .cover-sub { position: absolute; top: 305px; left: 0; right: 0; text-align: center; font-size: 24px; color: #fff; }
+
+  /* QR */
+  .qr-title { position: absolute; top: 142px; left: 0; right: 0; text-align: center; font-size: 30px; color: var(--orange); }
+  .qr-card { position: absolute; top: 196px; left: 385px; width: 190px; height: 190px; background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25); }
+  .qr-card img { display: block; width: 100%; height: 100%; }
+  .qr-url { position: absolute; top: 398px; left: 0; right: 0; text-align: center; font-size: 19px; color: #fff; direction: ltr; letter-spacing: 0.3px; }
+  .qr-hint { position: absolute; top: 428px; left: 0; right: 0; text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+
+  /* problem */
+  .bullets { margin: 0; padding: 0; list-style: none; }
+  .bullets li { position: relative; padding-right: 22px; font-size: 20px; line-height: 1.8; }
+  .bullets li::before { content: '•'; position: absolute; right: 2px; top: 0; color: #000; }
+  .graybox { background: var(--box); }
+
+  /* stat cards */
+  .stat { background: var(--box); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 26px; }
+  .stat .n { font-size: 52px; font-weight: bold; line-height: 1; }
+  .stat .t { font-size: 18px; line-height: 1.5; margin-top: 26px; }
+
+  /* solution */
+  .btn { background: var(--teal); color: #fff; font-size: 24px; display: grid; place-items: center; border: 1.5px solid var(--teal); }
+  .cap { font-size: 15px; color: #333; text-align: center; line-height: 1.55; }
+  .arrow { height: 3px; background: var(--navy); }
+  .arrow::after { content: ''; position: absolute; left: -2px; top: -5px; border: 6.5px solid transparent; border-right: 10px solid var(--navy); border-left: 0; }
+
+  /* tech */
+  .tech { background: var(--box); padding: 12px 22px 0 18px; }
+  .tech h3 { margin: 0 0 5px; font-size: 20px; font-weight: bold; direction: rtl; }
+  .tech p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .bigdigit { font-size: 118px; line-height: 1; }
+
+  /* MVP */
+  .browser { background: #fff; border: 1px solid #d9dde3; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 22px rgba(25, 73, 146, 0.14); }
+  .browser .bar { height: 22px; background: #eef1f5; display: flex; align-items: center; gap: 6px; padding: 0 10px; direction: ltr; }
+  .browser .bar i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+  .browser .bar span { margin-left: 10px; flex: 1; height: 13px; background: #fff; border-radius: 7px; font: 9px 'Segoe UI', Arial; color: #777; padding: 1px 8px; }
+  .browser img { display: block; width: 100%; }
+  .feat { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .feat li { display: grid; grid-template-columns: 26px 1fr; gap: 9px; align-items: start; font-size: 14.5px; line-height: 1.45; }
+  .feat li .k { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: bold 13px 'Segoe UI', Arial; margin-top: 1px; }
+  .feat li b { color: var(--navy); }
+
+  /* competitors */
+  .ctable { display: grid; grid-template-columns: 200px 1fr 1fr; column-gap: 10px; row-gap: 8px; }
+  .chead { color: #fff; font-size: 14px; font-weight: bold; text-align: center; padding: 7px 0; border-radius: 4px; }
+  .ccell { background: var(--box); font-size: 13px; line-height: 1.45; padding: 8px 12px; display: flex; align-items: center; gap: 9px; min-height: 54px; }
+  .ccell.plat { border-right: 5px solid var(--navy); flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .ccell.plat b { color: var(--navy); font-size: 14px; direction: rtl; }
+  .ccell.plat small { color: var(--grey); font-size: 11.5px; }
+  .ic { flex: none; width: 20px; height: 20px; border-radius: 50%; color: #fff; display: grid; place-items: center; font: bold 11px 'Segoe UI', Arial; }
+
+  /* audience */
+  .aud { background: var(--box); border: 0.5px solid #fae6d2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 0 14px; }
+  .aud .h { font-size: 20px; color: var(--navy); }
+  .aud .d { font-size: 15px; color: #444; line-height: 1.5; }
+
+  /* BMC */
+  .bmc { display: grid; gap: 7px; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr 80px; }
+  .blk { background: var(--box); border-top: 4px solid var(--c, var(--navy)); padding: 7px 9px; overflow: hidden; }
+  .blk h4 { margin: 0 0 5px; font-size: 13px; font-weight: bold; color: var(--c, var(--navy)); }
+  .blk ul { margin: 0; padding: 0; list-style: none; }
+  .blk li { position: relative; padding-right: 10px; font-size: 10.5px; line-height: 1.4; margin-bottom: 1px; color: #222; }
+  .blk li::before { content: ''; position: absolute; right: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--c, var(--navy)); }
+  .blk li.new { color: var(--navy); font-weight: bold; }
+  .blk .cols { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 16px; }
+  .tag { display: inline-block; background: var(--orange); color: #fff; font-size: 9.5px; font-weight: bold; padding: 0 6px; border-radius: 8px; margin-right: 4px; vertical-align: 1px; }
+
+  /* revenue */
+  .rev-main { background: linear-gradient(135deg, #1b4f93 0%, #227286 60%, #2c8b8b 100%); color: #fff; padding: 18px 22px; }
+  .rev-main .pill { display: inline-block; background: var(--orange); color: #fff; font-size: 13px; font-weight: bold; padding: 3px 12px; border-radius: 12px; }
+  .rev-main h3 { margin: 10px 0 8px; font-size: 19px; line-height: 1.4; font-weight: bold; }
+  .rev-main p { margin: 0 0 6px; font-size: 13px; line-height: 1.55; opacity: 0.96; }
+  .rev-main .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .rev-main .chips span { border: 1px solid rgba(255,255,255,0.55); border-radius: 12px; padding: 2px 10px; font-size: 12px; }
+  .rev { background: var(--box); border-right: 5px solid var(--c); padding: 12px 18px; display: flex; flex-direction: column; justify-content: center; }
+  .rev h4 { margin: 0 0 5px; font-size: 17px; font-weight: bold; color: var(--c); }
+  .rev p { margin: 0; font-size: 13.5px; color: #333; line-height: 1.5; }
+
+  /* plan */
+  .ruler, .bars { display: grid; grid-template-columns: repeat(6, 1fr) 1.3fr; column-gap: 5px; }
+  .ruler span { background: var(--box); text-align: center; font-size: 11px; color: #444; padding: 3px 0; }
+  .ruler span.later { color: var(--orange); background: repeating-linear-gradient(-45deg, #f8f8f8, #f8f8f8 5px, #efefef 5px, #efefef 10px); }
+  .bars div { color: #fff; font-size: 12px; font-weight: bold; text-align: center; padding: 5px 0; }
+  .phase { background: var(--box); border-top: 4px solid var(--c); padding: 10px 12px; display: flex; flex-direction: column; }
+  .phase .top { display: flex; justify-content: space-between; align-items: center; }
+  .phase .num { width: 26px; height: 26px; background: var(--c); color: #fff; display: grid; place-items: center; font: bold 15px 'Segoe UI', Arial; }
+  .phase .per { font-size: 11px; color: var(--c); font-weight: bold; border: 1px solid var(--c); padding: 1px 8px; border-radius: 10px; }
+  .phase h4 { margin: 7px 0 5px; font-size: 15px; font-weight: bold; color: var(--c); }
+  .phase ul { margin: 0; padding: 0; list-style: none; }
+  .phase li { position: relative; padding-right: 11px; font-size: 11.5px; line-height: 1.45; margin-bottom: 3px; color: #222; }
+  .phase li::before { content: ''; position: absolute; right: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+  .phase .out { margin-top: auto; font-size: 10.5px; font-weight: bold; color: var(--c); background: #fff; padding: 5px 8px; }
+  .sub { background: #fff; padding: 5px 8px; margin-bottom: 5px; }
+  .sub b { display: block; font-size: 11.5px; color: #222; margin-bottom: 3px; }
+  .chip { display: inline-block; font-size: 9.5px; color: var(--orange); border: 1px solid #f3c79b; border-radius: 10px; padding: 1px 7px; margin: 0 0 3px 3px; }
+  .chip.solid { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .arr { color: var(--orange); font-size: 11px; margin: 0 1px 0 4px; }
+
+  /* team */
+  .member { position: absolute; top: 177px; width: 231px; height: 246px; }
+  .member .card { position: absolute; inset: 0 0 74px 0; background: #fff; border: 1.5px solid var(--c); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; text-align: center; }
+  .member .card .role { font-size: 15px; color: #444; line-height: 1.5; }
+  .member .card .ph { font-size: 12px; color: #aaa; }
+  .member .band { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; background: var(--c); color: #fff; font-size: 19px; font-weight: bold; display: flex; align-items: center; justify-content: flex-start; padding-right: 96px; padding-left: 12px; direction: rtl; }
+  .member .circle { position: absolute; left: 169px; top: 184px; width: 81px; height: 81px; border-radius: 50%; background: var(--cs); }
+  .member .circle.photo { background-color: #fff; background-size: cover; background-position: center; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+  .member .circle.initials { border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); display: grid; place-items: center; color: var(--c); font-size: 34px; font-weight: bold; }
+  .member .card .role { font-weight: bold; color: var(--c); font-size: 17px; }
+  .member .band { font-size: 16px; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide cover" id="s1">
+  <div class="cover-title">سيرة هجر</div>
+  <div class="cover-sub">سفراء التراث</div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide" id="s2">
+  <div class="label">المشكلة</div>
+  <div class="title">تراثٌ حيّ مهدد بالنسيان</div>
+  <ul class="bullets abs" style="right: 80px; top: 180px; width: 760px;">
+    <li>اعتماد معظم تراث الأحساء على النقل الشفهي من كبار السن.</li>
+    <li>خطر نسيان الحكايات أو ضياعها مع رحيل رواتها بمرور الوقت.</li>
+    <li>محدودية توثيق القصص والتجارب المحلية، وغياب أداة تفهم اللهجة الحساوية.</li>
+  </ul>
+  <div class="graybox abs" style="right: 105px; top: 326px; width: 733px; height: 97px; padding: 16px 22px;">
+    <div style="font-size: 23px; font-weight: bold; color: var(--navy);">التحدي:</div>
+    <div style="font-size: 18.5px; color: var(--navy); margin-top: 12px;">كيف نحافظ على هذه الذاكرة، ونجعل الجيل الجديد قادرًا على اكتشافها والاستفادة منها؟</div>
+  </div>
+  <div class="pn">1</div>
+</section>
+
+<!-- 3. Problem size -->
+<section class="slide" id="s3">
+  <div class="label">حجم المشكلة</div>
+  <div class="title">استبيان استطلاعي على مجموعة من سكان الأحساء</div>
+  <div class="stat abs" style="left: 518px; top: 174px; width: 316px; height: 218px; border-right: 6px solid var(--navy);">
+    <div class="n" style="color: var(--navy);">75%</div>
+    <div class="t">لا يرون أن التوثيق الحالي كافٍ،<br />أو غير متأكدين من ذلك</div>
+  </div>
+  <div class="stat abs" style="left: 80px; top: 174px; width: 346px; height: 218px; border-right: 6px solid var(--teal);">
+    <div class="n" style="color: var(--teal);">40%</div>
+    <div class="t">معرفتهم بقصص الحياة القديمة<br />في الأحساء قليلة أو معدومة</div>
+  </div>
+  <div class="abs" style="right: 126px; top: 405px; font-size: 13px; color: var(--grey);">المصدر: استبيان أجراه الفريق على عيّنة من سكان الأحساء</div>
+  <div class="pn">2</div>
+</section>
+
+<!-- 4. Solution -->
+<section class="slide" id="s4">
+  <div class="label">الحل</div>
+  <div class="title">سيرة هَجَر | من الذاكرة الشفهية إلى الذاكرة الرقمية</div>
+
+  <div class="btn abs" style="left: 678px; top: 180px; width: 158px; height: 46px;">نوثّق</div>
+  <div class="btn abs" style="left: 402px; top: 180px; width: 158px; height: 46px;">نعالج</div>
+  <div class="btn abs" style="left: 125px; top: 180px; width: 158px; height: 46px;">نكتشف</div>
+  <div class="arrow abs" style="left: 580px; top: 202px; width: 78px;"></div>
+  <div class="arrow abs" style="left: 303px; top: 202px; width: 78px;"></div>
+
+  <div class="cap abs" style="left: 648px; top: 236px; width: 218px;">السفير (الحفيد) يسجّل حكاية جدّه بالتطبيق، حتى بدون إنترنت</div>
+  <div class="cap abs" style="left: 372px; top: 236px; width: 218px;">الذكاء الاصطناعي ينظّف الصوت ويفرّغه بالحساوي ويستخرج الأماكن والمفردات</div>
+  <div class="cap abs" style="left: 95px; top: 236px; width: 218px;">بعد مراجعة المجتمع تصير الحكاية عقدة موثّقة على خريطة الأحساء</div>
+
+  <div class="graybox abs" style="left: 125px; top: 336px; width: 718px; height: 77px; padding: 13px 22px;">
+    <div style="font-size: 20px; font-weight: bold; color: var(--orange);">القيمة المضافة:</div>
+    <div style="font-size: 17px; color: var(--orange); margin-top: 8px;">تحويل التراث الشفهي إلى ذاكرة رقمية تفاعلية تربط الأجيال بتراث الأحساء.</div>
+  </div>
+  <div class="pn">3</div>
+</section>
+
+<!-- 5. Tech -->
+<section class="slide" id="s5">
+  <div class="label">تقنيات الحل</div>
+
+  <div class="bigdigit abs" style="left: 812px; top: 162px; color: var(--navy);">1</div>
+  <div class="tech abs" style="left: 497px; top: 173px; width: 305px; height: 96px; border-right: 6px solid var(--navy);">
+    <h3 style="color: var(--navy);">Whisper LoRA + علّام</h3>
+    <p style="color: var(--navy);">تفريغ مدرَّب على الحساوي، وعلّام يلخّص ويستخرج الكيانات</p>
+  </div>
+
+  <div class="bigdigit abs" style="left: 812px; top: 316px; color: var(--grey);">2</div>
+  <div class="tech abs" style="left: 497px; top: 326px; width: 305px; height: 96px; border-right: 6px solid #7e7f7e;">
+    <h3 style="color: var(--grey);">Silero VAD</h3>
+    <p style="color: var(--grey);">اكتشاف الكلام في التسجيلات وحذف الصمت</p>
+  </div>
+
+  <div class="bigdigit abs" style="left: 398px; top: 163px; color: var(--teal);">3</div>
+  <div class="tech abs" style="left: 83px; top: 174px; width: 301px; height: 96px; border-right: 6px solid var(--teal);">
+    <h3 style="color: var(--teal);">CIDOC-CRM (ISO 21127)</h3>
+    <p style="color: var(--teal);">المعيار الدولي لتوثيق التراث وتصديره للمتاحف</p>
+  </div>
+
+  <div class="bigdigit abs" style="left: 400px; top: 316px; color: var(--orange);">4</div>
+  <div class="tech abs" style="left: 83px; top: 328px; width: 301px; height: 96px; border-right: 6px solid var(--orange);">
+    <h3 style="color: var(--orange);">NLP + معجم الأماكن</h3>
+    <p style="color: var(--orange);">استخراج المفردات الحساوية وربط الحكاية بمكانها</p>
+  </div>
+  <div class="pn">4</div>
+</section>
+
+<!-- 6. MVP -->
+<section class="slide" id="s6">
+  <div class="label">MVP</div>
+  <div class="title">نسخة أولية تعمل فعلياً</div>
+
+  <div class="browser abs" style="left: 70px; top: 120px; width: 500px;">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>seerat-hajar · الخريطة العامة</span></div>
+    <img src="assets/mvp-web.png" alt="" />
+  </div>
+
+  <ul class="feat abs" style="right: 80px; top: 160px; width: 290px;">
+    <li><span class="k" style="background: var(--navy);">1</span><span><b>تطبيق «سفير التراث»</b> للتسجيل الميداني، يعمل بدون إنترنت ويرفع مشفّراً</span></li>
+    <li><span class="k" style="background: var(--teal);">2</span><span><b>معالجة آلية:</b> تنقية الصوت وحذف الصمت، ثم التفريغ والتلخيص بـ Whisper وعلّام</span></li>
+    <li><span class="k" style="background: var(--grey);">3</span><span><b>مراجعة مجتمعية:</b> تصحيح باللهجة واعتماد مراجِعَين</span></li>
+    <li><span class="k" style="background: var(--orange);">4</span><span><b>خريطة تفاعلية</b> ببيانات أمانة الأحساء ومكوّنات اليونسكو</span></li>
+    <li><span class="k" style="background: var(--navy);">5</span><span><b>موافقة العائلة</b> بنطاقات وحق سحب، وتصدير CIDOC-CRM</span></li>
+  </ul>
+  <div class="pn">5</div>
+</section>
+
+<!-- 7. Target audience -->
+<section class="slide" id="s7">
+  <div class="label">الفئة المستهدفة</div>
+  <div class="aud abs" style="left: 499px; top: 149px; width: 376px; height: 121px;">
+    <div class="h">الأحفاد والأسر في الأحساء</div>
+    <div class="d">يحفظون حكايات كبارهم، ويصيرون سفراء للتراث</div>
+  </div>
+  <div class="aud abs" style="left: 76px; top: 149px; width: 376px; height: 121px;">
+    <div class="h">الجهات التراثية والمتاحف</div>
+    <div class="d">أرشيف موثّق جاهز للتصدير بمعيار CIDOC-CRM</div>
+  </div>
+  <div class="aud abs" style="left: 499px; top: 299px; width: 376px; height: 122px;">
+    <div class="h">الباحثون في التاريخ الشفهي واللهجات</div>
+    <div class="d">مدوّنة صوتية ونصية موثّقة للهجة الحساوية</div>
+  </div>
+  <div class="aud abs" style="left: 76px; top: 299px; width: 376px; height: 122px;">
+    <div class="h">مهتمو السياحة الثقافية</div>
+    <div class="d">يكتشفون الأحساء بحكايات أهلها على الخريطة</div>
+  </div>
+  <div class="pn">6</div>
+</section>
+
+<!-- 8. Competitors -->
+<section class="slide" id="s8">
+  <div class="label">المنافسين</div>
+  <div class="abs" style="left: 80px; right: 80px; top: 120px;">
+    <div class="ctable">
+      <div class="chead" style="background: var(--navy);">المنصة المنافسة</div>
+      <div class="chead" style="background: var(--orange);">✕ السلبية الرئيسية</div>
+      <div class="chead" style="background: var(--teal);">✓ بماذا تتفوق سيرة هجر؟</div>
+
+      <div class="ccell plat"><b>StoryCorps</b><small>توثيق المقابلات الصوتية</small></div>
+      <div class="ccell"><span class="ic" style="background: var(--orange);">✕</span>النشر عام افتراضياً، ولا يدعم اللهجات المحلية ولا موافقة العائلة</div>
+      <div class="ccell"><span class="ic" style="background: var(--teal);">✓</span>موافقة بشاهد من العائلة، وتشفير الصوت، وحق سحب فوري</div>
+
+      <div class="ccell plat"><b>Historypin · izi.TRAVEL</b><small>خرائط ومسارات صوتية سياحية</small></div>
+      <div class="ccell"><span class="ic" style="background: var(--orange);">✕</span>محتوى ثابت دون استخلاص ذكي، ولا اعتماد من أهل المكان</div>
+      <div class="ccell"><span class="ic" style="background: var(--teal);">✓</span>استخراج آلي للأماكن والمفردات، واعتماد مراجِعَين من المجتمع</div>
+
+      <div class="ccell plat"><b>Remento · Storyworth</b><small>قصص العائلة في كتب مطبوعة</small></div>
+      <div class="ccell"><span class="ic" style="background: var(--orange);">✕</span>كتب عائلية مغلقة بالإنجليزية، لا تصلح للجمع الميداني أو المتاحف</div>
+      <div class="ccell"><span class="ic" style="background: var(--teal);">✓</span>تطبيق ميداني يعمل بدون إنترنت، وتصدير معياري CIDOC-CRM</div>
+
+      <div class="ccell plat"><b>YouTube وأدوات التفريغ</b><small>نشر صوتي وتفريغ عام</small></div>
+      <div class="ccell"><span class="ic" style="background: var(--orange);">✕</span>تفريغ عام يُسقط المفردات الحساوية، ونشر خام بلا حوكمة</div>
+      <div class="ccell"><span class="ic" style="background: var(--teal);">✓</span>Whisper مدرَّب على اللهجة الحساوية، دون كشف الصوت الخام</div>
+    </div>
+    <div style="margin-top: 10px; background: var(--box); border-right: 5px solid var(--orange); padding: 7px 14px; font-size: 14px; color: var(--navy);">
+      <b style="color: var(--orange);">ميزتنا الحصرية:</b> لهجة حساوية + خريطة واحة الأحساء + موافقة موثّقة، في منصة واحدة
+    </div>
+  </div>
+  <div class="pn">7</div>
+</section>
+
+<!-- 9. Business model canvas -->
+<section class="slide" id="s9">
+  <div class="label">نموذج العمل</div>
+  <div class="bmc abs" style="left: 70px; right: 70px; top: 112px; height: 324px;">
+    <div class="blk" style="--c: var(--navy); grid-column: 1; grid-row: 1 / 3;">
+      <h4>شرائح العملاء</h4>
+      <ul>
+        <li>الأحفاد والأسر في الأحساء</li>
+        <li>الجهات التراثية والمتاحف</li>
+        <li>باحثو التاريخ الشفهي واللهجات</li>
+        <li>مهتمو السياحة الثقافية</li>
+        <li class="new">شركات الذكاء الاصطناعي ومطوّرو النماذج اللغوية</li>
+      </ul>
+    </div>
+    <div class="blk" style="--c: var(--teal); grid-column: 2; grid-row: 1;">
+      <h4>العلاقات مع العملاء</h4>
+      <ul>
+        <li>مشاركة أسرية بين الحفيد والجد</li>
+        <li>مجتمع مراجعين متطوعين</li>
+        <li>موافقة صريحة وخصوصية</li>
+      </ul>
+    </div>
+    <div class="blk" style="--c: var(--teal); grid-column: 2; grid-row: 2;">
+      <h4>القنوات</h4>
+      <ul>
+        <li>تطبيق «سفير التراث»</li>
+        <li>الويب والخريطة التفاعلية</li>
+        <li>لوحة الجهات والتصدير</li>
+      </ul>
+    </div>
+    <div class="blk" style="--c: var(--orange); grid-column: 3; grid-row: 1 / 3;">
+      <h4>القيمة المقترحة</h4>
+      <ul>
+        <li>حفظ حكايات كبار السن قبل اندثارها</li>
+        <li>تفريغ ذكي يفهم اللهجة الحساوية</li>
+        <li>توثيق جغرافي بمراجعة مزدوجة</li>
+        <li>تصدير للمتاحف بمعيار CIDOC-CRM</li>
+        <li class="new">بيانات صوتية حساوية مرخّصة لتدريب نماذج الذكاء الاصطناعي</li>
+      </ul>
+    </div>
+    <div class="blk" style="--c: var(--grey); grid-column: 4; grid-row: 1;">
+      <h4>الأنشطة الرئيسية</h4>
+      <ul>
+        <li>التسجيل والرفع المشفّر</li>
+        <li>المعالجة الصوتية واللغوية</li>
+        <li>المراجعة والاعتماد</li>
+      </ul>
+    </div>
+    <div class="blk" style="--c: var(--grey); grid-column: 4; grid-row: 2;">
+      <h4>الموارد الرئيسية</h4>
+      <ul>
+        <li>نماذج مدرّبة على الحساوي</li>
+        <li>معجم معالم الأحساء</li>
+        <li class="new">مدوّنة صوتية مراجَعة</li>
+      </ul>
+    </div>
+    <div class="blk" style="--c: var(--navy); grid-column: 5; grid-row: 1 / 3;">
+      <h4>الشراكات الرئيسية</h4>
+      <ul>
+        <li>هيئة التراث والمتاحف</li>
+        <li>الجامعات وباحثو اللهجات</li>
+        <li>أمانة الأحساء (البيانات الجغرافية)</li>
+        <li>سفراء التراث والمتطوعون</li>
+      </ul>
+    </div>
+    <div class="blk" style="--c: var(--orange); grid-column: 1 / 4; grid-row: 3;">
+      <h4>مصادر الإيرادات</h4>
+      <div class="cols">
+        <ul>
+          <li class="new">بيع البيانات الصوتية لتدريب النماذج اللغوية الكبيرة</li>
+          <li>اشتراكات وتراخيص الجهات (B2G / B2B)</li>
+        </ul>
+        <ul>
+          <li>عقود مشاريع التوثيق الميداني</li>
+          <li>المنح والرعايات الثقافية</li>
+        </ul>
+      </div>
+    </div>
+    <div class="blk" style="--c: var(--grey); grid-column: 4 / 6; grid-row: 3;">
+      <h4>هيكل التكاليف</h4>
+      <ul>
+        <li>خوادم المعالجة والبطاقات الرسومية (GPU)</li>
+        <li>تطوير المنصة والتطبيق والتخزين المشفّر</li>
+        <li>دعم سفراء التراث والتدقيق اللغوي</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pn">8</div>
+</section>
+
+<!-- 10. Work plan -->
+<section class="slide" id="s10">
+  <div class="label">خطة العمل</div>
+  <div class="abs" style="left: 70px; right: 80px; top: 110px;">
+    <div class="ruler">
+      <span>الشهر 1</span><span>الشهر 2</span><span>الشهر 3</span><span>الشهر 4</span><span>الشهر 5</span><span>الشهر 6</span><span class="later">الشهر 7 وما بعده</span>
+    </div>
+    <div class="bars" style="margin-top: 4px;">
+      <div style="grid-column: 1 / 2; background: var(--navy);">1. التجهيز</div>
+      <div style="grid-column: 2 / 4; background: var(--teal);">2. السفراء والتدريب</div>
+      <div style="grid-column: 4 / 6; background: var(--grey);">3. الإطلاق التجريبي</div>
+      <div style="grid-column: 6 / 8; background: linear-gradient(90deg, rgba(236,128,33,0.35), var(--orange) 55%);">4. التوسع والاستدامة ←</div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1.7fr; gap: 8px; margin-top: 8px; height: 226px;">
+      <div class="phase" style="--c: var(--navy);">
+        <div class="top"><span class="num">1</span><span class="per">الشهر 1</span></div>
+        <h4>تجهيز المنصة</h4>
+        <ul>
+          <li>إطلاق المنصة الرقمية</li>
+          <li>تجهيز التطبيق الميداني (بدون إنترنت)</li>
+        </ul>
+        <div class="out">✓ أدوات جاهزة للميدان</div>
+      </div>
+      <div class="phase" style="--c: var(--teal);">
+        <div class="top"><span class="num">2</span><span class="per">الشهر 2 – 3</span></div>
+        <h4>السفراء والتدريب</h4>
+        <ul>
+          <li>تأهيل سفراء التراث</li>
+          <li>جمع أول <b>500 حكاية</b></li>
+          <li>تدريب نموذج اللهجة الحساوية</li>
+        </ul>
+        <div class="out">✓ أرشيف أولي + نموذج حساوي</div>
+      </div>
+      <div class="phase" style="--c: var(--grey);">
+        <div class="top"><span class="num">3</span><span class="per">الشهر 4 – 5</span></div>
+        <h4>الإطلاق التجريبي</h4>
+        <ul>
+          <li>الإطلاق على خريطة واحة الأحساء</li>
+          <li>شراكات مع الجهات</li>
+        </ul>
+        <div class="out">✓ تشغيل وشراكات أولى</div>
+      </div>
+      <div class="phase" style="--c: var(--orange);">
+        <div class="top"><span class="num">4</span><span class="per">الشهر 6 وما بعده</span></div>
+        <h4>التوسع والاستدامة</h4>
+        <div class="sub">
+          <b>من معاني الكلمات… إلى العادات والتقاليد</b>
+          <span class="chip">البشت الحساوي ولبسه من منطقة لمنطقة</span><span class="chip">عادات الأعراس القديمة</span>
+        </div>
+        <div class="sub">
+          <b>من الأحساء… إلى كل ديرة بالسعودية</b>
+          <span class="chip">الأحساء</span><span class="arr">←</span><span class="chip">المنطقة الشرقية</span><span class="arr">←</span><span class="chip solid">كل ديرة بالسعودية</span>
+        </div>
+        <div class="out">✓ منصة وطنية مستدامة للذاكرة الشفهية</div>
+      </div>
+    </div>
+  </div>
+  <div class="pn">9</div>
+</section>
+
+<!-- 11. Team -->
+<section class="slide" id="s11">
+  <div class="label">فريق العمل</div>
+  <div class="member" style="left: 617px; --c: #656665; --cs: #d2d2d2;">
+    <div class="card"><div class="role">مطوّر ذكاء اصطناعي</div></div>
+    <div class="band">جواد آل الشيخ أحمد</div>
+    <div class="circle photo" style="background-image: url(assets/member-jawad.jpg);"></div>
+  </div>
+  <div class="member" style="left: 348px; --c: var(--orange); --cs: #f8d7cc;">
+    <div class="card"><div class="role">مسؤول الشراكات والعمل الميداني</div></div>
+    <div class="band">علي حسين علي الخرس</div>
+    <div class="circle photo" style="background-image: url(assets/member-ali.jpg);"></div>
+  </div>
+  <div class="member" style="left: 78px; --c: var(--teal); --cs: #cddbdb;">
+    <div class="card"><div class="role">مطوّرة الويب وتطبيق الجوال</div></div>
+    <div class="band">شيخة العجمي</div>
+    <div class="circle initials">ش</div>
+  </div>
+  <div class="pn">10</div>
+</section>
+
+<!-- 12. Thanks -->
+<section class="slide cover" id="s12">
+  <div class="cover-title">شكراً لكم</div>
+</section>
+
+<!-- 13. Platform QR -->
+<section class="slide cover" id="s13">
+  <div class="qr-title">جرّب منصة سيرة هجر</div>
+  <div class="qr-card"><img src="assets/qr-platform.svg" alt="رمز QR لرابط المنصة" /></div>
+  <div class="qr-url">seerat-hajar.vercel.app</div>
+  <div class="qr-hint">امسح الرمز بكاميرا الجوال</div>
+</section>
+
+<script>
+  const m = location.search.match(/slide=(\d+)/);
+  if (m) {
+    document.body.classList.add('single');
+    const el = document.getElementById('s' + m[1]);
+    if (el) el.classList.add('show');
+  }
+</script>
+</body>
+</html>

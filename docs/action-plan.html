@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سيرة هجر — خطة العمل ومراحل التنفيذ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --palm: #1f4d3a;
+        --palm-2: #25664c;
+        --palm-soft: #e7f0eb;
+        --gold: #e9a83c;
+        --gold-dark: #b8710c;
+        --gold-soft: #fbf0da;
+        --terra: #c44336;
+        --terra-soft: #fae8e6;
+        --date: #8a4b1d;
+        --date-soft: #f5ebe2;
+        --teal: #1d6b68;
+        --teal-soft: #e4f2f1;
+        --sand: #f7f2e8;
+        --card: rgba(255, 253, 249, 0.94);
+        --ink: #1d2320;
+        --ink-2: #44504a;
+        --ink-3: #758079;
+        --line: #ded6c6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #ebe3d3;
+        font-family: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+      }
+
+      .slide {
+        position: relative;
+        width: 1440px;
+        height: 900px;
+        overflow: hidden;
+        padding: 46px 52px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        background:
+          radial-gradient(circle at 18% 18%, rgba(233, 168, 60, 0.1), transparent 42%),
+          radial-gradient(circle at 84% 82%, rgba(31, 77, 58, 0.08), transparent 46%),
+          radial-gradient(rgba(138, 75, 29, 0.055) 1px, transparent 1px),
+          linear-gradient(135deg, #fcf9f3 0%, #f7f2e8 55%, #efe7d6 100%);
+        background-size: 100% 100%, 100% 100%, 30px 30px, 100% 100%;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 22px;
+        border: 1.5px solid var(--line);
+        border-radius: 24px;
+        pointer-events: none;
+      }
+
+      /* Header Row */
+      .top-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+      }
+
+      .title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        background: var(--palm-soft);
+        color: var(--palm);
+        border: 1px solid rgba(31, 77, 58, 0.16);
+        border-radius: 999px;
+        padding: 5px 16px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .title-group h1 {
+        margin: 0;
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.15;
+      }
+
+      .title-group p {
+        margin: 0;
+        font-size: 15.5px;
+        color: var(--ink-2);
+        font-weight: 500;
+      }
+
+      /* Brand Lockup */
+      .brand-lockup {
+        direction: ltr;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: linear-gradient(145deg, var(--palm), var(--palm-2));
+        display: grid;
+        place-items: center;
+        box-shadow: 0 8px 18px rgba(31, 77, 58, 0.22);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand-ar {
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--palm);
+        line-height: 1.05;
+      }
+
+      .brand-en {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.8px;
+        color: var(--ink-3);
+        margin-top: 2px;
+      }
+
+      .brand-dots {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .brand-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      /* Timeline Gantt Strip */
+      .gantt-card {
+        position: relative;
+        z-index: 2;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 18px;
+        padding: 18px 24px 16px;
+        box-shadow: 0 8px 24px rgba(31, 45, 36, 0.04);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .months-header {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink-2);
+        text-align: center;
+      }
+
+      .months-header span {
+        background: rgba(222, 214, 198, 0.35);
+        padding: 5px 0;
+        border-radius: 8px;
+      }
+
+      .gantt-bars {
+        display: grid;
+        grid-template-columns: 30fr 60fr 45fr 45fr;
+        gap: 8px;
+        height: 38px;
+        align-items: center;
+      }
+
+      .g-bar {
+        height: 100%;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        letter-spacing: 0.1px;
+      }
+
+      .g-1 {
+        background: linear-gradient(135deg, var(--palm), var(--palm-2));
+      }
+      .g-2 {
+        background: linear-gradient(135deg, var(--teal), #248581);
+      }
+      .g-3 {
+        background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      }
+      .g-4 {
+        background: linear-gradient(135deg, var(--date), #a85c25);
+      }
+
+      /* 4-Phase Cards Grid */
+      .phases-grid {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        min-height: 0;
+      }
+
+      .phase-card {
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 20px;
+        padding: 22px 20px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 10px 26px rgba(31, 45, 36, 0.05);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .phase-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+      }
+
+      .p1::before {
+        background: var(--palm);
+      }
+      .p2::before {
+        background: var(--teal);
+      }
+      .p3::before {
+        background: var(--gold);
+      }
+      .p4::before {
+        background: var(--date);
+      }
+
+      .phase-top {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .phase-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .phase-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        font-family: 'Reem Kufi', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .p1 .phase-num {
+        background: var(--palm-soft);
+        color: var(--palm);
+      }
+      .p2 .phase-num {
+        background: var(--teal-soft);
+        color: var(--teal);
+      }
+      .p3 .phase-num {
+        background: var(--gold-soft);
+        color: var(--gold-dark);
+      }
+      .p4 .phase-num {
+        background: var(--date-soft);
+        color: var(--date);
+      }
+
+      .duration-pill {
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
+      }
+
+      .p1 .duration-pill {
+        background: var(--palm-soft);
+        color: var(--palm);
+      }
+      .p2 .duration-pill {
+        background: var(--teal-soft);
+        color: var(--teal);
+      }
+      .p3 .duration-pill {
+        background: var(--gold-soft);
+        color: var(--gold-dark);
+      }
+      .p4 .duration-pill {
+        background: var(--date-soft);
+        color: var(--date);
+      }
+
+      .phase-title {
+        margin: 0;
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 23px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      .phase-list {
+        margin: 4px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .phase-list li {
+        position: relative;
+        padding-right: 18px;
+        font-size: 15.5px;
+        line-height: 1.5;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+
+      .phase-list li::before {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 9px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+      }
+
+      .p1 .phase-list li::before {
+        background: var(--palm);
+      }
+      .p2 .phase-list li::before {
+        background: var(--teal);
+      }
+      .p3 .phase-list li::before {
+        background: var(--gold-dark);
+      }
+      .p4 .phase-list li::before {
+        background: var(--date);
+      }
+
+      .milestone-box {
+        margin-top: 16px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        font-size: 13.5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .p1 .milestone-box {
+        background: var(--palm-soft);
+        color: var(--palm);
+      }
+      .p2 .milestone-box {
+        background: var(--teal-soft);
+        color: var(--teal);
+      }
+      .p3 .milestone-box {
+        background: var(--gold-soft);
+        color: var(--gold-dark);
+      }
+      .p4 .milestone-box {
+        background: var(--date-soft);
+        color: var(--date);
+      }
+
+      /* Footer Summary */
+      .footer-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 22px;
+        background: rgba(31, 77, 58, 0.06);
+        border: 1px solid rgba(31, 77, 58, 0.14);
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--palm);
+      }
+
+      .footer-kpis {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .kpi-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .kpi-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="slide">
+      <div class="frame"></div>
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="title-group">
+          <div class="badge">خارطة الطريق التنفيذية • ٦ أشهر (١٨٠ يوماً)</div>
+          <h1>خطة العمل ومراحل التنفيذ</h1>
+          <p>تحويل سيرة هجر من نموذج أولي إلى منصة تراثية موثّقة وجاهزة للتوسع</p>
+        </div>
+
+        <div class="brand-lockup">
+          <div class="brand-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                fill="#e9a83c"
+              />
+              <circle cx="12" cy="9" r="2.7" fill="#1f4d3a" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-ar">سيرة هجر</div>
+            <div class="brand-en">SEERAT HAJAR</div>
+            <div class="brand-dots">
+              <span style="background: var(--palm)"></span>
+              <span style="background: var(--gold)"></span>
+              <span style="background: var(--teal)"></span>
+              <span style="background: var(--date)"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Gantt Timeline Strip -->
+      <section class="gantt-card">
+        <div class="months-header">
+          <span>الشهر ١</span>
+          <span>الشهر ٢</span>
+          <span>الشهر ٣</span>
+          <span>الشهر ٤</span>
+          <span>الشهر ٥</span>
+          <span>الشهر ٦</span>
+        </div>
+        <div class="gantt-bars">
+          <div class="g-bar g-1">١. التأسيس (٣٠ يوماً)</div>
+          <div class="g-bar g-2">٢. الجمع الميداني والتدريب (٦٠ يوماً)</div>
+          <div class="g-bar g-3">٣. الإطلاق التجريبي (٤٥ يوماً)</div>
+          <div class="g-bar g-4">٤. التوسع (٤٥ يوماً)</div>
+        </div>
+      </section>
+
+      <!-- 4 Phase Cards -->
+      <section class="phases-grid">
+        <!-- Phase 1 -->
+        <article class="phase-card p1">
+          <div class="phase-top">
+            <div class="phase-meta">
+              <div class="phase-num">١</div>
+              <span class="duration-pill">٣٠ يوماً • الشهر ١</span>
+            </div>
+            <h2 class="phase-title">التأسيس والمنصة</h2>
+            <ul class="phase-list">
+              <li>تجهيز الويب وتطبيق الجوال (دون إنترنت)</li>
+              <li>تشغيل خط الصوت (VAD + التفريغ + علّام)</li>
+              <li>تثبيت معجم ١٢ مكوّن لليونسكو والمفردات</li>
+            </ul>
+          </div>
+          <div class="milestone-box">✓ المخرج: نسخة أولية جاهزة للميدان</div>
+        </article>
+
+        <!-- Phase 2 -->
+        <article class="phase-card p2">
+          <div class="phase-top">
+            <div class="phase-meta">
+              <div class="phase-num">٢</div>
+              <span class="duration-pill">٦٠ يوماً • الشهر ٢–٣</span>
+            </div>
+            <h2 class="phase-title">الجمع والتدريب</h2>
+            <ul class="phase-list">
+              <li>تأهيل سفراء التراث وجمع ٥٠٠ حكاية</li>
+              <li>تدريب Whisper LoRA على اللهجة الحساوية</li>
+              <li>تفعيل المراجعة المجتمعية والاعتماد المزدوج</li>
+            </ul>
+          </div>
+          <div class="milestone-box">✓ المخرج: نموذج صوتي دقيق + أرشيف أولي</div>
+        </article>
+
+        <!-- Phase 3 -->
+        <article class="phase-card p3">
+          <div class="phase-top">
+            <div class="phase-meta">
+              <div class="phase-num">٣</div>
+              <span class="duration-pill">٤٥ يوماً • الشهر ٤–٥</span>
+            </div>
+            <h2 class="phase-title">الإطلاق التجريبي</h2>
+            <ul class="phase-list">
+              <li>إطلاق لوحة الجهات ومعيار CIDOC-CRM</li>
+              <li>تدشين الخريطة التفاعلية في واحة الأحساء</li>
+              <li>ضبط الخصوصية والموافقة الموثّقة</li>
+            </ul>
+          </div>
+          <div class="milestone-box">✓ المخرج: تشغيل فعلي وشراكات أولى</div>
+        </article>
+
+        <!-- Phase 4 -->
+        <article class="phase-card p4">
+          <div class="phase-top">
+            <div class="phase-meta">
+              <div class="phase-num">٤</div>
+              <span class="duration-pill">٤٥ يوماً • الشهر ٦</span>
+            </div>
+            <h2 class="phase-title">التوسع والاستدامة</h2>
+            <ul class="phase-list">
+              <li>توسيع التغطية للمعالم والمناطق المجاورة</li>
+              <li>تفعيل باقات الجهات الثقافية والسياحية</li>
+              <li>إطلاق النسخة الكاملة وخطة التوسع</li>
+            </ul>
+          </div>
+          <div class="milestone-box">✓ المخرج: منصة مستقرة قابلة للتعميم</div>
+        </article>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer-bar">
+        <div class="footer-kpis">
+          <div class="kpi-item">
+            <span class="kpi-dot"></span>
+            <span>المدة الإجمالية: ١٨٠ يوماً (٦ أشهر)</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-dot" style="background: var(--palm)"></span>
+            <span>٤ مراحل رئيسية متتابعة</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-dot" style="background: var(--teal)"></span>
+            <span>معيار التوثيق: CIDOC-CRM / ISO 21127</span>
+          </div>
+        </div>
+        <span>سيرة هجر — التوثيق السردي لواحة الأحساء</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "سيرة هجر",
+    "slug": "seerat-hajar",
+    "scheme": "seerathajar",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "extra": {
+      "supportsRTL": true,
+      "forcesRTL": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "sa.seerathajar.app"
+    },
+    "android": {
+      "package": "sa.seerathajar.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1F4D3A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["RECORD_AUDIO", "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "يستخدم «سيرة هجر» الميكروفون لتسجيل حكايات كبار السن بموافقتهم.",
+          "enableBackgroundRecording": true
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "نستخدم موقعك لاقتراح أسئلة عن الأماكن التراثية القريبة منك، ولتقريب مكان الحكاية على الخريطة."
+        }
+      ]
+    ]
+  }
+}

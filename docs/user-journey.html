@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سيرة هجر — رحلة المستخدم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --palm: #1f4d3a;
+        --palm-2: #25664c;
+        --palm-soft: #e7f0eb;
+        --gold: #e9a83c;
+        --gold-dark: #b8710c;
+        --gold-soft: #fbf0da;
+        --terra: #c44336;
+        --terra-soft: #fae8e6;
+        --date: #8a4b1d;
+        --date-soft: #f5ebe2;
+        --teal: #1d6b68;
+        --teal-soft: #e4f2f1;
+        --card: rgba(255, 253, 249, 0.95);
+        --ink: #1d2320;
+        --ink-2: #44504a;
+        --ink-3: #758079;
+        --line: #ded6c6;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #ebe3d3;
+        font-family: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+      }
+
+      .slide {
+        position: relative;
+        width: 1440px;
+        height: 900px;
+        overflow: hidden;
+        padding: 46px 52px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        background:
+          radial-gradient(circle at 18% 18%, rgba(233, 168, 60, 0.1), transparent 42%),
+          radial-gradient(circle at 84% 82%, rgba(31, 77, 58, 0.08), transparent 46%),
+          radial-gradient(rgba(138, 75, 29, 0.055) 1px, transparent 1px),
+          linear-gradient(135deg, #fcf9f3 0%, #f7f2e8 55%, #efe7d6 100%);
+        background-size: 100% 100%, 100% 100%, 30px 30px, 100% 100%;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 22px;
+        border: 1.5px solid var(--line);
+        border-radius: 24px;
+        pointer-events: none;
+      }
+
+      /* Header */
+      .top-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+      }
+      .title-group { display: flex; flex-direction: column; gap: 4px; }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        background: var(--palm-soft);
+        color: var(--palm);
+        border: 1px solid rgba(31, 77, 58, 0.16);
+        border-radius: 999px;
+        padding: 5px 16px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .title-group h1 {
+        margin: 0;
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .title-group p { margin: 0; font-size: 15.5px; color: var(--ink-2); font-weight: 500; }
+
+      .brand-lockup { direction: ltr; display: flex; align-items: center; gap: 14px; }
+      .brand-icon {
+        width: 56px; height: 56px; border-radius: 16px;
+        background: linear-gradient(145deg, var(--palm), var(--palm-2));
+        display: grid; place-items: center;
+        box-shadow: 0 8px 18px rgba(31, 77, 58, 0.22);
+      }
+      .brand-text { display: flex; flex-direction: column; align-items: flex-start; }
+      .brand-ar {
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 25px; font-weight: 700; color: var(--palm); line-height: 1.05;
+      }
+      .brand-en { font-size: 11px; font-weight: 600; letter-spacing: 1.8px; color: var(--ink-3); margin-top: 2px; }
+      .brand-dots { display: flex; gap: 6px; margin-top: 6px; }
+      .brand-dots span { width: 8px; height: 8px; border-radius: 50%; }
+
+      /* Shared 6-col grid */
+      .cols {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        column-gap: 14px;
+      }
+
+      /* Phase band */
+      .phase {
+        border-radius: 12px;
+        padding: 9px 14px;
+        font-size: 13.5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid transparent;
+      }
+      .phase small { font-weight: 500; font-size: 12.5px; opacity: 0.85; }
+      .phase.field { grid-column: span 3; background: var(--palm-soft); color: var(--palm); border-color: rgba(31, 77, 58, 0.14); }
+      .phase.ai { grid-column: span 1; background: var(--teal-soft); color: var(--teal); border-color: rgba(29, 107, 104, 0.16); }
+      .phase.web { grid-column: span 2; background: var(--date-soft); color: var(--date); border-color: rgba(138, 75, 29, 0.16); }
+
+      /* Road with step nodes */
+      .road { height: 52px; align-items: center; }
+      .road::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: calc(100% / 12);
+        left: calc(100% / 12);
+        border-top: 3px dashed #cdbfa6;
+        transform: translateY(-50%);
+      }
+      .road::after {
+        /* arrow head at the end of the journey (left side) */
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: calc(100% / 12 - 14px);
+        transform: translateY(-50%);
+        border-style: solid;
+        border-width: 7px 12px 7px 0;
+        border-color: transparent #cdbfa6 transparent transparent;
+      }
+      .node {
+        justify-self: center;
+        position: relative;
+        z-index: 1;
+        width: 46px; height: 46px;
+        border-radius: 50%;
+        display: grid; place-items: center;
+        color: #fff;
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 21px; font-weight: 700;
+        border: 4px solid #fbf7ef;
+        box-shadow: 0 6px 14px rgba(31, 45, 36, 0.16);
+      }
+
+      /* Step cards */
+      .steps { flex: 1; min-height: 0; }
+      .card {
+        position: relative;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 18px;
+        padding: 18px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 8px 24px rgba(31, 45, 36, 0.05);
+        overflow: hidden;
+      }
+      .card::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0; left: 0;
+        height: 6px;
+        background: var(--c);
+      }
+      .card-head { display: flex; align-items: center; gap: 10px; }
+      .icon {
+        flex: none;
+        width: 44px; height: 44px;
+        border-radius: 13px;
+        display: grid; place-items: center;
+        background: var(--soft);
+        color: var(--c);
+      }
+      .icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .card h2 {
+        margin: 0;
+        white-space: nowrap;
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .who {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--c);
+        background: var(--soft);
+        border-radius: 999px;
+        padding: 3px 11px;
+      }
+      .who::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+
+      .card ul {
+        list-style: none;
+        margin: 2px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        font-size: 15.4px;
+        line-height: 1.6;
+        color: var(--ink-2);
+        font-weight: 500;
+      }
+      .card li { position: relative; padding-right: 15px; }
+      .card li::before {
+        content: '';
+        position: absolute;
+        right: 0; top: 10px;
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .card li b { color: var(--ink); font-weight: 700; }
+
+      .touch {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-3);
+        border-top: 1px dashed var(--line);
+        padding-top: 10px;
+      }
+      .touch svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+      .quote {
+        margin-top: auto;
+        background: var(--soft);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 14.6px;
+        font-weight: 600;
+        color: var(--c);
+        line-height: 1.5;
+        position: relative;
+      }
+      .quote::before {
+        content: '”';
+        font-family: Georgia, serif;
+        font-size: 30px;
+        line-height: 1;
+        position: absolute;
+        top: 2px;
+        left: 9px;
+        opacity: 0.25;
+      }
+
+      .s1 { --c: var(--palm); --soft: var(--palm-soft); }
+      .s2 { --c: var(--gold-dark); --soft: var(--gold-soft); }
+      .s3 { --c: var(--palm-2); --soft: var(--palm-soft); }
+      .s4 { --c: var(--teal); --soft: var(--teal-soft); }
+      .s5 { --c: var(--date); --soft: var(--date-soft); }
+      .s6 { --c: var(--terra); --soft: var(--terra-soft); }
+      .node.s1, .node.s2, .node.s3, .node.s4, .node.s5, .node.s6 { background: var(--c); }
+
+      /* Footer */
+      .footer-bar {
+        position: relative;
+        z-index: 2;
+        background: rgba(232, 225, 210, 0.55);
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        padding: 13px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .footer-kpis { display: flex; gap: 28px; }
+      .kpi-item { display: flex; align-items: center; gap: 8px; }
+      .kpi-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <main class="slide">
+      <div class="frame"></div>
+
+      <header class="top-bar">
+        <div class="title-group">
+          <span class="badge">رحلة المستخدم • من صوت الجدّ إلى خريطة الأحساء</span>
+          <h1>رحلة الحكاية في سيرة هجر</h1>
+          <p>ست محطات تحوّل حكاية يرويها أحد كبار العائلة إلى عقدة ثقافية موثّقة على الخريطة</p>
+        </div>
+        <div class="brand-lockup">
+          <div class="brand-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#e9a83c" />
+              <circle cx="12" cy="9" r="2.7" fill="#1f4d3a" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-ar">سيرة هجر</div>
+            <div class="brand-en">SEERAT HAJAR</div>
+            <div class="brand-dots">
+              <span style="background: var(--palm)"></span>
+              <span style="background: var(--gold)"></span>
+              <span style="background: var(--teal)"></span>
+              <span style="background: var(--date)"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Phases -->
+      <div class="cols">
+        <div class="phase field">في الميدان <small>• تطبيق سفير التراث على الجوال، يعمل دون إنترنت</small></div>
+        <div class="phase ai">في المنصة <small>• آلياً</small></div>
+        <div class="phase web">على الويب <small>• المجتمع والعامة</small></div>
+      </div>
+
+      <!-- Road -->
+      <div class="cols road">
+        <div class="node s1">١</div>
+        <div class="node s2">٢</div>
+        <div class="node s3">٣</div>
+        <div class="node s4">٤</div>
+        <div class="node s5">٥</div>
+        <div class="node s6">٦</div>
+      </div>
+
+      <!-- Steps -->
+      <section class="cols steps">
+        <!-- 1 -->
+        <article class="card s1">
+          <div class="card-head">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></svg>
+            </div>
+            <h2>الانضمام</h2>
+          </div>
+          <span class="who">السفير (الحفيد)</span>
+          <ul>
+            <li>ينضم <b>سفيراً للتراث</b> ويضيف الراوي باسمه كما تحب العائلة</li>
+            <li>الراوي <b>لا يحتاج حساباً ولا تطبيقاً</b>، يكفي أن يتحدث</li>
+            <li>من هم دون ١٨ سنة يسجّلون باسم ولي أمر موافق</li>
+          </ul>
+          <div class="quote">«جدّي ما عليه إلا يسولف، والباقي عليّ»</div>
+          <div class="touch">
+            <svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></svg>
+            تطبيق الجوال
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card s2">
+          <div class="card-head">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+            </div>
+            <h2>الموافقة</h2>
+          </div>
+          <span class="who">الراوي والعائلة</span>
+          <ul>
+            <li>يُقرأ نص الموافقة بصوت مسموع <b>بحضور شاهد</b> من العائلة</li>
+            <li>العائلة تختار: نشر النص، الصوت، الاسم، التدريب</li>
+            <li>موافقة صوتية: «أنا موافق»، و<b>حق السحب</b> متاح دائماً</li>
+          </ul>
+          <div class="quote">«القرار لنا، وننسحب متى ما بغينا»</div>
+          <div class="touch">
+            <svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></svg>
+            تطبيق الجوال
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card s3">
+          <div class="card-head">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" x2="12" y1="19" y2="22" /></svg>
+            </div>
+            <h2>التسجيل</h2>
+          </div>
+          <span class="who">السفير مع الراوي</span>
+          <ul>
+            <li>يبدأ <b>بسؤال عن مكان قريب</b>، وجلسة من ١٠ إلى ٣٠ دقيقة</li>
+            <li>يُحفظ على الجوال <b>دون إنترنت</b> ويُرفع مشفّراً لاحقاً</li>
+            <li>لا مقاطعة، والصمت يُحذف آلياً</li>
+          </ul>
+          <div class="quote">«سجّلنا في النخل، ولا كان فيه شبكة»</div>
+          <div class="touch">
+            <svg viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></svg>
+            تطبيق الجوال
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card s4">
+          <div class="card-head">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /></svg>
+            </div>
+            <h2>المعالجة</h2>
+          </div>
+          <span class="who">المنصة</span>
+          <ul>
+            <li>عزل الضوضاء و<b>حذف الصمت</b> وتقطيع الصوت</li>
+            <li>تفريغ بـ <b>Whisper</b> المدرَّب على اللهجة الحساوية</li>
+            <li><b>علّام</b> يكتب العنوان والملخص ويستخرج الأماكن والمفردات</li>
+          </ul>
+          <div class="quote">«النص جاهز، وفيه كلمات جدّي نفسها»</div>
+          <div class="touch">
+            <svg viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" /></svg>
+            خط المعالجة الآلي
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card s5">
+          <div class="card-head">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="m16 11 2 2 4-4" /></svg>
+            </div>
+            <h2>المراجعة</h2>
+          </div>
+          <span class="who">السفير والمراجعون</span>
+          <ul>
+            <li>تصحيح الكلمات <b>كما نطقها الراوي</b>، لا بالفصحى</li>
+            <li>تأكيد <b>مكان الحكاية</b> بدبوس على الخريطة</li>
+            <li><b>اعتماد مراجعَين</b> من غير صاحب التسجيل</li>
+          </ul>
+          <div class="quote">«نصحّح بلهجتنا، وغيري يعتمد»</div>
+          <div class="touch">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
+            موقع الويب
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card s6">
+          <div class="card-head">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+            </div>
+            <h2>النشر</h2>
+          </div>
+          <span class="who">الزائر والجهة</span>
+          <ul>
+            <li>تصبح <b>عقدة ثقافية موثّقة</b> على خريطة الأحساء</li>
+            <li>الزائر يستمع للحكاية ومفرداتها الحساوية</li>
+            <li>الجهة تصدّرها بمعيار <b>CIDOC-CRM</b></li>
+          </ul>
+          <div class="quote">«حكاية جدّي صارت من تاريخ الأحساء»</div>
+          <div class="touch">
+            <svg viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></svg>
+            الخريطة العامة
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer-bar">
+        <div class="footer-kpis">
+          <div class="kpi-item"><span class="kpi-dot" style="background: var(--palm)"></span><span>٣ أدوار: السفير • المراجِع • الزائر</span></div>
+          <div class="kpi-item"><span class="kpi-dot"></span><span>الخصوصية أولاً: تشفير + موافقة بنطاقات + حق السحب</span></div>
+          <div class="kpi-item"><span class="kpi-dot" style="background: var(--terra)"></span><span>المخرج: عقدة ثقافية موثّقة</span></div>
+        </div>
+        <span>سيرة هجر — التوثيق السردي لواحة الأحساء</span>
+      </footer>
+    </main>
+  </body>
+</html>

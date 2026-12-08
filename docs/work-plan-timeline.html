@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>سيرة هجر — خطة العمل ومراحل التطور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --palm: #1f4d3a;
+        --palm-2: #25664c;
+        --palm-soft: #e7f0eb;
+        --gold: #e9a83c;
+        --gold-dark: #b8710c;
+        --gold-soft: #fbf0da;
+        --date: #8a4b1d;
+        --date-soft: #f5ebe2;
+        --teal: #1d6b68;
+        --teal-soft: #e4f2f1;
+        --card: rgba(255, 253, 249, 0.96);
+        --ink: #1d2320;
+        --ink-2: #44504a;
+        --ink-3: #758079;
+        --line: #ded6c6;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+      }
+      .slide {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        padding: 50px 70px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        background:
+          radial-gradient(circle at 15% 15%, rgba(233, 168, 60, 0.12), transparent 40%),
+          radial-gradient(circle at 88% 88%, rgba(31, 77, 58, 0.09), transparent 45%),
+          radial-gradient(rgba(138, 75, 29, 0.055) 1px, transparent 1px),
+          linear-gradient(135deg, #fcf9f3 0%, #f7f2e8 55%, #efe7d6 100%);
+        background-size: 100% 100%, 100% 100%, 32px 32px, 100% 100%;
+      }
+      .frame {
+        position: absolute;
+        inset: 26px;
+        border: 1.5px solid var(--line);
+        border-radius: 28px;
+        pointer-events: none;
+      }
+
+      /* Header */
+      .top-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px;
+      }
+      .title-group { display: flex; flex-direction: column; gap: 8px; }
+      .badge {
+        width: fit-content;
+        background: var(--palm-soft);
+        color: var(--palm);
+        border: 1px solid rgba(31, 77, 58, 0.16);
+        border-radius: 999px;
+        padding: 6px 20px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0;
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .title-group p { margin: 0; font-size: 21px; color: var(--ink-2); font-weight: 500; }
+      .brand-lockup { direction: ltr; display: flex; align-items: center; gap: 16px; }
+      .brand-icon {
+        width: 70px; height: 70px; border-radius: 20px;
+        background: linear-gradient(145deg, var(--palm), var(--palm-2));
+        display: grid; place-items: center;
+        box-shadow: 0 10px 22px rgba(31, 77, 58, 0.22);
+      }
+      .brand-text { display: flex; flex-direction: column; align-items: flex-start; }
+      .brand-ar { font-family: 'Reem Kufi', sans-serif; font-size: 32px; font-weight: 700; color: var(--palm); line-height: 1.05; }
+      .brand-en { font-size: 13px; font-weight: 600; letter-spacing: 2.2px; color: var(--ink-3); margin-top: 3px; }
+
+      /* Timeline */
+      .timeline {
+        position: relative;
+        z-index: 2;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        padding: 20px 28px 22px;
+        box-shadow: 0 10px 28px rgba(31, 45, 36, 0.05);
+      }
+      .ruler, .bars {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr) 1.35fr;
+        column-gap: 10px;
+      }
+      .ruler span {
+        text-align: center;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink-2);
+        background: #f3eee4;
+        border-radius: 10px;
+        padding: 7px 0;
+      }
+      .ruler span.later {
+        background: repeating-linear-gradient(-45deg, #f3eee4, #f3eee4 8px, #ece5d7 8px, #ece5d7 16px);
+        color: var(--date);
+      }
+      .bars { margin-top: 12px; }
+      .bar {
+        height: 58px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      }
+      .bar small { font-weight: 500; font-size: 16px; opacity: 0.9; }
+      .b1 { grid-column: 1 / 2; background: linear-gradient(90deg, var(--palm-2), var(--palm)); }
+      .b2 { grid-column: 2 / 4; background: linear-gradient(90deg, #258784, var(--teal)); }
+      .b3 { grid-column: 4 / 6; background: linear-gradient(90deg, #eab14f, var(--gold-dark)); }
+      .b4 {
+        grid-column: 6 / 8;
+        background: linear-gradient(90deg, rgba(138, 75, 29, 0.25) 0%, #a35a24 45%, var(--date) 100%);
+        position: relative;
+        border-radius: 14px 14px 14px 14px;
+        clip-path: polygon(0 50%, 34px 0, 100% 0, 100% 100%, 34px 100%);
+        padding-left: 30px;
+      }
+
+      /* Phase cards */
+      .phases {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1.75fr;
+        gap: 22px;
+        min-height: 0;
+      }
+      .card {
+        position: relative;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        padding: 22px 24px 20px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 28px rgba(31, 45, 36, 0.05);
+        overflow: hidden;
+      }
+      .card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 7px;
+        background: var(--c);
+      }
+      .p1 { --c: var(--palm); --s: var(--palm-soft); }
+      .p2 { --c: var(--teal); --s: var(--teal-soft); }
+      .p3 { --c: var(--gold-dark); --s: var(--gold-soft); }
+      .p4 { --c: var(--date); --s: var(--date-soft); }
+      .meta { display: flex; align-items: center; justify-content: space-between; }
+      .num {
+        width: 50px; height: 50px; border-radius: 15px;
+        background: var(--c); color: #fff;
+        display: grid; place-items: center;
+        font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 26px; font-weight: 700;
+      }
+      .pill {
+        background: var(--s); color: var(--c);
+        border-radius: 999px; padding: 6px 16px;
+        font-size: 16px; font-weight: 700;
+      }
+      .card h2 {
+        margin: 18px 0 6px;
+        font-family: 'Reem Kufi', sans-serif;
+        font-size: 31px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+      .card .lead { margin: 0 0 14px; font-size: 17px; color: var(--ink-3); font-weight: 500; }
+      ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+      li {
+        position: relative;
+        padding-right: 26px;
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--ink-2);
+        line-height: 1.45;
+      }
+      li::before {
+        content: '';
+        position: absolute;
+        right: 2px; top: 11px;
+        width: 10px; height: 10px; border-radius: 50%;
+        background: var(--c);
+      }
+      li b { color: var(--ink); font-weight: 700; }
+      .big {
+        margin-top: 18px;
+        display: flex; align-items: baseline; gap: 10px;
+        color: var(--c);
+      }
+      .big strong { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 58px; line-height: 1; }
+      .big span { font-size: 19px; font-weight: 600; color: var(--ink-2); }
+      .out {
+        margin-top: auto;
+        background: var(--s);
+        color: var(--c);
+        border-radius: 14px;
+        padding: 12px 16px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      /* Phase 4 special */
+      .steps { display: flex; flex-direction: column; gap: 12px; margin-top: 2px; }
+      .step {
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        gap: 14px;
+        background: #fbf7f1;
+        border: 1px solid #eadfcf;
+        border-radius: 16px;
+        padding: 12px 16px;
+      }
+      .step-ico {
+        width: 46px; height: 46px; border-radius: 13px;
+        background: var(--date-soft);
+        display: grid; place-items: center;
+      }
+      .step h3 { margin: 0 0 4px; font-size: 22px; font-weight: 700; color: var(--ink); }
+      .step p { margin: 0 0 8px; font-size: 17px; color: var(--ink-2); line-height: 1.5; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .chip {
+        background: #fff;
+        border: 1px solid #e2d4c0;
+        color: var(--date);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .chip.solid { background: var(--date); color: #fff; border-color: var(--date); }
+      .arrow { color: var(--gold-dark); font-size: 20px; font-weight: 700; }
+
+      /* Footer */
+      .footer {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(243, 238, 228, 0.85);
+        border: 1.5px solid var(--line);
+        border-radius: 18px;
+        padding: 14px 28px;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .kpis { display: flex; gap: 40px; }
+      .kpi { display: flex; align-items: center; gap: 10px; }
+      .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
+    </style>
+  </head>
+  <body>
+    <main class="slide">
+      <div class="frame"></div>
+
+      <header class="top-bar">
+        <div class="title-group">
+          <div class="badge">خارطة الطريق • ٤ مراحل متتابعة</div>
+          <h1>خطة العمل ومراحل التطور</h1>
+          <p>من تجهيز المنصة… إلى ذاكرة حيّة تغطّي كل ديرة بالسعودية</p>
+        </div>
+        <div class="brand-lockup">
+          <div class="brand-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#e9a83c" />
+              <circle cx="12" cy="9" r="2.7" fill="#1f4d3a" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-ar">سيرة هجر</div>
+            <div class="brand-en">SEERAT HAJAR</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="timeline">
+        <div class="ruler">
+          <span>الشهر ١</span>
+          <span>الشهر ٢</span>
+          <span>الشهر ٣</span>
+          <span>الشهر ٤</span>
+          <span>الشهر ٥</span>
+          <span>الشهر ٦</span>
+          <span class="later">الشهر ٧ وما بعده</span>
+        </div>
+        <div class="bars">
+          <div class="bar b1">١. التجهيز <small>٣٠ يوماً</small></div>
+          <div class="bar b2">٢. السفراء والتدريب <small>٦٠ يوماً</small></div>
+          <div class="bar b3">٣. الإطلاق التجريبي <small>٦٠ يوماً</small></div>
+          <div class="bar b4">٤. التوسع والاستدامة <small>مستمرة</small></div>
+        </div>
+      </section>
+
+      <section class="phases">
+        <article class="card p1">
+          <div class="meta"><div class="num">١</div><span class="pill">الشهر ١</span></div>
+          <h2>تجهيز المنصة</h2>
+          <p class="lead">البنية الأساسية للمشروع</p>
+          <ul>
+            <li>إطلاق <b>المنصة الرقمية</b> لعرض الحكايات وأرشفتها</li>
+            <li>تجهيز <b>التطبيق الميداني</b> لتسجيل الرواة ولو بدون إنترنت</li>
+          </ul>
+          <div class="out">✓ المخرج: أدوات جاهزة للنزول للميدان</div>
+        </article>
+
+        <article class="card p2">
+          <div class="meta"><div class="num">٢</div><span class="pill">الشهر ٢ – ٣</span></div>
+          <h2>السفراء والتدريب</h2>
+          <p class="lead">الجمع الميداني وبناء النموذج</p>
+          <ul>
+            <li>تأهيل <b>سفراء التراث</b> للجمع الميداني</li>
+            <li>تدريب <b>نموذج اللهجة الحساوية</b> على التسجيلات</li>
+          </ul>
+          <div class="big"><strong>٥٠٠</strong><span>حكاية أولى من الرواة</span></div>
+          <div class="out">✓ المخرج: أرشيف أولي + نموذج يفهم الحساوي</div>
+        </article>
+
+        <article class="card p3">
+          <div class="meta"><div class="num">٣</div><span class="pill">الشهر ٤ – ٥</span></div>
+          <h2>الإطلاق التجريبي</h2>
+          <p class="lead">التشغيل الفعلي مع المجتمع</p>
+          <ul>
+            <li>إطلاق الحكايات على <b>خريطة واحة الأحساء</b> التفاعلية</li>
+            <li>عقد <b>شراكات مع الجهات</b> الثقافية والسياحية</li>
+          </ul>
+          <div class="out">✓ المخرج: تشغيل فعلي وشراكات أولى</div>
+        </article>
+
+        <article class="card p4">
+          <div class="meta"><div class="num">٤</div><span class="pill">الشهر ٦ وما بعده</span></div>
+          <h2 style="margin-top: 10px">التوسع والاستدامة</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-ico">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a4b1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3>من معاني الكلمات… إلى العادات والتقاليد</h3>
+                <p>ما نوقف عند المفردات، نوثّق الموروث الحساوي كامل</p>
+                <div class="chips">
+                  <span class="chip">البشت الحساوي واختلاف لبسه من منطقة لمنطقة</span>
+                  <span class="chip">عادات الأعراس القديمة</span>
+                </div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-ico">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a4b1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <div>
+                <h3>من الأحساء… إلى كل ديرة بالسعودية</h3>
+                <p>نكرّر النموذج في باقي المناطق بلهجاتها وحكاياتها</p>
+                <div class="chips">
+                  <span class="chip">الأحساء</span>
+                  <span class="arrow">←</span>
+                  <span class="chip">المنطقة الشرقية</span>
+                  <span class="arrow">←</span>
+                  <span class="chip solid">كل ديرة بالسعودية</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="out" style="margin-top: auto">✓ المخرج: منصة وطنية مستدامة للذاكرة الشفهية</div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <div class="kpis">
+          <div class="kpi"><span class="dot"></span>الانطلاقة الكاملة في الأحساء: ٥ أشهر</div>
+          <div class="kpi"><span class="dot" style="background: var(--teal)"></span>٥٠٠ حكاية في أول مرحلة جمع</div>
+          <div class="kpi"><span class="dot" style="background: var(--date)"></span>التوسع: من الأحساء إلى كل المملكة</div>
+        </div>
+        <span>سيرة هجر — التوثيق السردي لواحة الأحساء</span>
+      </footer>
+    </main>
+  </body>
+</html>

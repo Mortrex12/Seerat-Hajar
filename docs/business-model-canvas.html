@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سيرة هجر — مخطط نموذج العمل التجاري</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --palm: #1f4d3a;
+        --palm-2: #25664c;
+        --palm-soft: #e7f0eb;
+        --gold: #e9a83c;
+        --gold-dark: #b8710c;
+        --gold-soft: #fbf0da;
+        --terra: #c44336;
+        --terra-soft: #fae8e6;
+        --date: #8a4b1d;
+        --date-soft: #f5ebe2;
+        --teal: #1d6b68;
+        --teal-soft: #e4f2f1;
+        --sand: #f7f2e8;
+        --card: rgba(255, 253, 249, 0.92);
+        --ink: #1d2320;
+        --ink-2: #44504a;
+        --ink-3: #758079;
+        --line: #ded6c6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #ebe3d3;
+        font-family: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+      }
+
+      .slide {
+        position: relative;
+        width: 1440px;
+        height: 900px;
+        overflow: hidden;
+        padding: 46px 52px 58px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        background:
+          radial-gradient(circle at 18% 18%, rgba(233, 168, 60, 0.1), transparent 42%),
+          radial-gradient(circle at 84% 82%, rgba(31, 77, 58, 0.08), transparent 46%),
+          radial-gradient(rgba(138, 75, 29, 0.055) 1px, transparent 1px),
+          linear-gradient(135deg, #fcf9f3 0%, #f7f2e8 55%, #efe7d6 100%);
+        background-size: 100% 100%, 100% 100%, 30px 30px, 100% 100%;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 22px;
+        border: 1.5px solid var(--line);
+        border-radius: 24px;
+        pointer-events: none;
+      }
+
+      /* Header Row */
+      .top-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+      }
+
+      .title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        background: var(--palm-soft);
+        color: var(--palm);
+        border: 1px solid rgba(31, 77, 58, 0.16);
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      .title-group h1 {
+        margin: 0;
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.15;
+      }
+
+      .title-group p {
+        margin: 0;
+        font-size: 15px;
+        color: var(--ink-2);
+        font-weight: 500;
+      }
+
+      /* Brand Lockup */
+      .brand-lockup {
+        direction: ltr;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-icon {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+        filter: drop-shadow(0 6px 14px rgba(31, 77, 58, 0.18));
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand-ar {
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--palm);
+        line-height: 1.05;
+      }
+
+      .brand-en {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.8px;
+        color: var(--ink-3);
+        margin-top: 2px;
+      }
+
+      .brand-dots {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .brand-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      /* BMC Grid */
+      .bmc-grid {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: 1fr 1fr 0.72fr;
+        gap: 12px;
+        min-height: 0;
+      }
+
+      /* RTL Grid Placement: Col 1 is Rightmost, Col 5 is Leftmost */
+      .block-segments {
+        grid-column: 1 / 2;
+        grid-row: 1 / 3;
+      }
+      .block-relations {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+      }
+      .block-channels {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+      }
+      .block-value {
+        grid-column: 3 / 4;
+        grid-row: 1 / 3;
+      }
+      .block-activities {
+        grid-column: 4 / 5;
+        grid-row: 1 / 2;
+      }
+      .block-resources {
+        grid-column: 4 / 5;
+        grid-row: 2 / 3;
+      }
+      .block-partners {
+        grid-column: 5 / 6;
+        grid-row: 1 / 3;
+      }
+
+      .block-revenue {
+        grid-column: 1 / 4;
+        grid-row: 3 / 4;
+      }
+      .block-costs {
+        grid-column: 4 / 6;
+        grid-row: 3 / 4;
+      }
+
+      /*Wait: standard BMC bottom row is 50/50 split! Let's use 10 columns so bottom row is 5 / 5 */
+      .bmc-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+      .block-segments {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+      }
+      .block-relations {
+        grid-column: 3 / 5;
+        grid-row: 1 / 2;
+      }
+      .block-channels {
+        grid-column: 3 / 5;
+        grid-row: 2 / 3;
+      }
+      .block-value {
+        grid-column: 5 / 7;
+        grid-row: 1 / 3;
+      }
+      .block-activities {
+        grid-column: 7 / 9;
+        grid-row: 1 / 2;
+      }
+      .block-resources {
+        grid-column: 7 / 9;
+        grid-row: 2 / 3;
+      }
+      .block-partners {
+        grid-column: 9 / 11;
+        grid-row: 1 / 3;
+      }
+      .block-revenue {
+        grid-column: 1 / 6;
+        grid-row: 3 / 4;
+      }
+      .block-costs {
+        grid-column: 6 / 11;
+        grid-row: 3 / 4;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 0 6px 18px rgba(29, 35, 32, 0.045);
+        overflow: hidden;
+      }
+
+      .card.featured {
+        background: linear-gradient(180deg, #fffdf8 0%, #fbf5e8 100%);
+        border-color: rgba(233, 168, 60, 0.55);
+        box-shadow: 0 10px 24px rgba(184, 113, 12, 0.08);
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 9px;
+        border-bottom: 1px dashed var(--line);
+      }
+
+      .card-title-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .card-sub {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink-3);
+      }
+
+      .card-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .card-icon svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      /* Theme colors per block */
+      .t-palm .card-title-pill { background: var(--palm); }
+      .t-palm .card-icon { background: var(--palm-soft); color: var(--palm); }
+
+      .t-palm2 .card-title-pill { background: var(--palm-2); }
+      .t-palm2 .card-icon { background: var(--palm-soft); color: var(--palm-2); }
+
+      .t-teal .card-title-pill { background: var(--teal); }
+      .t-teal .card-icon { background: var(--teal-soft); color: var(--teal); }
+
+      .t-gold .card-title-pill { background: var(--gold-dark); }
+      .t-gold .card-icon { background: var(--gold-soft); color: var(--gold-dark); }
+
+      .t-terra .card-title-pill { background: var(--terra); }
+      .t-terra .card-icon { background: var(--terra-soft); color: var(--terra); }
+
+      .t-date .card-title-pill { background: var(--date); }
+      .t-date .card-icon { background: var(--date-soft); color: var(--date); }
+
+      .items {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .items li {
+        position: relative;
+        padding-right: 16px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--ink-2);
+        font-weight: 600;
+      }
+
+      .items li::before {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 9px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold-dark);
+      }
+
+      .t-palm .items li::before,
+      .t-palm2 .items li::before { background: var(--palm-2); }
+      .t-teal .items li::before { background: var(--teal); }
+      .t-terra .items li::before { background: var(--terra); }
+      .t-date .items li::before { background: var(--date); }
+
+      .items li strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .bottom-row .items {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 18px;
+      }
+
+      /* Footer */
+      .footer {
+        position: absolute;
+        bottom: 12px;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+      }
+
+      .footer-pill {
+        background: #efe7d6;
+        border: 1px solid var(--line);
+        color: var(--ink-2);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 4px 20px;
+        border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="slide" id="slide">
+      <div class="frame"></div>
+
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="title-group">
+          <div class="badge">Business Model Canvas • نموذج العمل التجاري</div>
+          <h1>مخطط نموذج العمل التجاري لمنصة «سيرة هجر»</h1>
+          <p>تحويل الحكايات الشفهية لكبار السن في الأحساء إلى عُقد ثقافية موثّقة على الخريطة</p>
+        </div>
+
+        <div class="brand-lockup">
+          <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+            <rect width="64" height="64" rx="14" fill="#1f4d3a" />
+            <path d="M32 52V26" stroke="#e9c27a" stroke-width="4" stroke-linecap="round" />
+            <path
+              d="M32 26c-6-8-16-8-20-4 6-1 13 1 20 4zm0 0c6-8 16-8 20-4-6-1-13 1-20 4zm0 0c-3-9-1-15 4-18-2 6-3 11-4 18zm0 0c-7-4-13-3-16 2 5-2 10-3 16-2zm0 0c7-4 13-3 16 2-5-2-10-3-16-2z"
+              fill="#e9c27a"
+            />
+            <circle cx="32" cy="54" r="4" fill="#f4a63a" />
+          </svg>
+          <div class="brand-text">
+            <div class="brand-ar">سيرة هجر</div>
+            <div class="brand-en">SEERAT HAJAR</div>
+            <div class="brand-dots">
+              <span style="background: #c44336"></span>
+              <span style="background: #e9a83c"></span>
+              <span style="background: #1f4d3a"></span>
+              <span style="background: #8a4b1d"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 9-Block Business Model Canvas Grid (RTL) -->
+      <section class="bmc-grid">
+        <!-- 1. Customer Segments (Rightmost) -->
+        <article class="card block-segments t-palm">
+          <div class="card-head">
+            <span class="card-title-pill">شرائح العملاء</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>الأحفاد والأسر في الأحساء</li>
+            <li>الجهات التراثية والمتاحف</li>
+            <li>الباحثون في التاريخ الشفهي واللهجات</li>
+            <li>مهتمو السياحة الثقافية</li>
+          </ul>
+        </article>
+
+        <!-- 2. Customer Relationships (Top Mid-Right) -->
+        <article class="card block-relations t-teal">
+          <div class="card-head">
+            <span class="card-title-pill">العلاقات مع العملاء</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>مشاركة أسرية بسيطة بين الحفيد والجد</li>
+            <li>مجتمع مراجعين متطوعين</li>
+            <li>حماية الخصوصية والموافقة الصريحة</li>
+          </ul>
+        </article>
+
+        <!-- 3. Channels (Bottom Mid-Right) -->
+        <article class="card block-channels t-palm2">
+          <div class="card-head">
+            <span class="card-title-pill">القنوات</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>تطبيق «سفير التراث» (دون إنترنت)</li>
+            <li>منصة الويب والخريطة التفاعلية</li>
+            <li>لوحة الجهات وبوابة التصدير القياسي</li>
+          </ul>
+        </article>
+
+        <!-- 4. Value Propositions (Center, Featured) -->
+        <article class="card featured block-value t-gold">
+          <div class="card-head">
+            <span class="card-title-pill">القيمة المقترحة</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>حفظ حكايات كبار السن قبل اندثارها</li>
+            <li>تفريغ ذكي واستخراج المعالم والمفردات الحساوية</li>
+            <li>توثيق جغرافي موثوق بمراجعة مزدوجة</li>
+            <li>تصدير قياسي للمتاحف بمعيار CIDOC-CRM</li>
+          </ul>
+        </article>
+
+        <!-- 5. Key Activities (Top Mid-Left) -->
+        <article class="card block-activities t-terra">
+          <div class="card-head">
+            <span class="card-title-pill">الأنشطة الرئيسية</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>التسجيل والرفع المشفّر للحكايات</li>
+            <li>المعالجة الصوتية واللغوية (VAD، Whisper، علّام)</li>
+            <li>المراجعة والاعتماد على الخريطة</li>
+          </ul>
+        </article>
+
+        <!-- 6. Key Resources (Bottom Mid-Left) -->
+        <article class="card block-resources t-date">
+          <div class="card-head">
+            <span class="card-title-pill">الموارد الرئيسية</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>نماذج ذكاء اصطناعي للهجة الحساوية</li>
+            <li>معجم معالم الأحساء (12 مكوّناً باليونسكو)</li>
+            <li>البنية التقنية والتخزين المشفّر</li>
+          </ul>
+        </article>
+
+        <!-- 7. Key Partnerships (Leftmost) -->
+        <article class="card block-partners t-palm">
+          <div class="card-head">
+            <span class="card-title-pill">الشراكات الرئيسية</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 11l-5-5-5 5" />
+                <path d="M12 6v12" />
+                <circle cx="5" cy="18" r="2" />
+                <circle cx="19" cy="18" r="2" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>هيئة التراث والمتاحف والمراكز التاريخية</li>
+            <li>الجامعات وباحثو اللهجات والتراث</li>
+            <li>سفراء التراث والمتطوعون الميدانيون</li>
+            <li>مبادرات الأرشفة الرقمية المفتوحة</li>
+          </ul>
+        </article>
+
+        <!-- 8. Revenue Streams (Bottom Right) -->
+        <article class="card bottom-row block-revenue t-gold">
+          <div class="card-head">
+            <span class="card-title-pill">مصادر الإيرادات</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>اشتراكات وتراخيص الجهات (B2G / B2B)</li>
+            <li>عقود مشاريع التوثيق والمسح الميداني</li>
+            <li>المنح والرعايات الثقافية</li>
+          </ul>
+        </article>
+
+        <!-- 9. Cost Structure (Bottom Left) -->
+        <article class="card bottom-row block-costs t-terra">
+          <div class="card-head">
+            <span class="card-title-pill">هيكل التكاليف</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </span>
+          </div>
+          <ul class="items">
+            <li>خوادم المعالجة والبطاقات الرسومية (GPU)</li>
+            <li>تطوير المنصة والتطبيق والتخزين المشفّر</li>
+            <li>التدقيق اللغوي لمعجم المفردات</li>
+            <li>دعم سفراء التراث والعمل الميداني</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-pill">منصة سيرة هجر — توثيق الذاكرة الشفهية لمعالم واحة الأحساء • ISO 21127 (CIDOC-CRM)</div>
+      </footer>
+    </main>
+  </body>
+</html>

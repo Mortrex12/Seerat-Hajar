@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سيرة هجر — المقارنة التنافسية مع التطبيقات الفعلية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --palm: #1f4d3a;
+        --palm-2: #166534;
+        --palm-deep: #13251e;
+        --palm-soft: #eaf5ee;
+        --palm-border: #bfe3cc;
+        --gold: #e9a83c;
+        --gold-dark: #c97d12;
+        --gold-soft: #fbf0da;
+        --terra: #dc2638;
+        --terra-dark: #b91c2c;
+        --terra-soft: #fdf0f1;
+        --terra-border: #f5c2c7;
+        --sand: #f7f2e8;
+        --card: rgba(255, 255, 255, 0.96);
+        --ink: #16201c;
+        --ink-2: #44504a;
+        --ink-3: #6c7771;
+        --line: #e2dac9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #ebe3d3;
+        font-family: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+        color: var(--ink);
+      }
+
+      .slide {
+        position: relative;
+        width: 1440px;
+        height: 900px;
+        overflow: hidden;
+        padding: 34px 44px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background:
+          radial-gradient(ellipse at 50% -4%, rgba(233, 168, 60, 0.24), transparent 44%),
+          radial-gradient(circle at 14% 88%, rgba(31, 77, 58, 0.08), transparent 42%),
+          radial-gradient(rgba(138, 75, 29, 0.045) 1px, transparent 1px),
+          linear-gradient(180deg, #fbf9f4 0%, #f6f1e6 100%);
+        background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 16px;
+        border: 1.5px solid var(--line);
+        border-radius: 24px;
+        pointer-events: none;
+      }
+
+      /* Top Header Card (mirrors reference top banner) */
+      .header-card {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--card);
+        border: 1.5px solid #e4ddd0;
+        border-radius: 18px;
+        padding: 16px 24px;
+        box-shadow: 0 8px 24px rgba(22, 32, 28, 0.045);
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .target-badge {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+        background: linear-gradient(145deg, var(--palm-deep), var(--palm));
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px rgba(19, 37, 30, 0.22);
+      }
+
+      .title-block {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .eyebrow {
+        direction: ltr;
+        text-align: right;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 29px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      .title-block h1 .brand-hl {
+        color: var(--gold-dark);
+      }
+
+      .title-block p {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+
+      .legend-pills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .legend-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 15px;
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .legend-pill.weak {
+        background: var(--terra-soft);
+        color: var(--terra-dark);
+        border: 1.2px solid var(--terra-border);
+      }
+
+      .legend-pill.win {
+        background: var(--palm-soft);
+        color: var(--palm-2);
+        border: 1.2px solid var(--palm-border);
+      }
+
+      /* Column Header Row */
+      .cols-grid {
+        display: grid;
+        grid-template-columns: 330px 1fr 1fr;
+        gap: 12px;
+        padding: 0 10px;
+      }
+
+      .col-head {
+        position: relative;
+        z-index: 2;
+        border-radius: 13px;
+        padding: 12px 18px;
+        color: #ffffff;
+        font-size: 15.5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 14px rgba(22, 32, 28, 0.08);
+      }
+
+      .col-head.comp {
+        background: linear-gradient(135deg, #13251e 0%, #1c382e 100%);
+      }
+
+      .col-head.weak {
+        background: linear-gradient(135deg, #d92638 0%, #b91c2c 100%);
+      }
+
+      .col-head.win {
+        background: linear-gradient(135deg, #18794e 0%, #145e3d 100%);
+      }
+
+      /* Comparison Rows */
+      .rows-stack {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        min-height: 0;
+      }
+
+      .comp-row {
+        flex: 1;
+        background: var(--card);
+        border: 1.5px solid #e4ddd0;
+        border-radius: 16px;
+        padding: 10px;
+        display: grid;
+        grid-template-columns: 330px 1fr 1fr;
+        gap: 12px;
+        align-items: stretch;
+        box-shadow: 0 4px 16px rgba(22, 32, 28, 0.035);
+      }
+
+      .cell {
+        border-radius: 12px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .cell-comp {
+        background: #faf8f3;
+        border: 1px solid #eae4d7;
+      }
+
+      .comp-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1.2px solid #e2dac9;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        color: var(--palm);
+      }
+
+      .comp-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .comp-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      .comp-sub {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink-3);
+        line-height: 1.3;
+      }
+
+      .cell-weak {
+        background: var(--terra-soft);
+        border: 1.2px solid var(--terra-border);
+      }
+
+      .cell-win {
+        background: var(--palm-soft);
+        border: 1.2px solid var(--palm-border);
+      }
+
+      .status-dot {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .status-dot.weak {
+        background: var(--terra);
+        box-shadow: 0 3px 8px rgba(220, 38, 56, 0.25);
+      }
+
+      .status-dot.win {
+        background: #16804f;
+        box-shadow: 0 3px 8px rgba(22, 128, 79, 0.25);
+      }
+
+      .cell-text {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.48;
+      }
+
+      .cell-text strong {
+        color: var(--palm);
+        font-weight: 700;
+      }
+
+      /* Unfair Advantage Dark Banner */
+      .unfair-banner {
+        position: relative;
+        z-index: 2;
+        background: linear-gradient(135deg, #10201a 0%, #193128 60%, #13251e 100%);
+        border: 1.5px solid #2b4c3f;
+        border-radius: 16px;
+        padding: 15px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 10px 26px rgba(16, 32, 26, 0.16);
+      }
+
+      .unfair-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-shrink: 0;
+      }
+
+      .unfair-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(233, 168, 60, 0.14);
+        border: 1.2px solid rgba(233, 168, 60, 0.45);
+        display: grid;
+        place-items: center;
+        color: var(--gold);
+      }
+
+      .unfair-labels {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .unfair-eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.4px;
+      }
+
+      .unfair-title {
+        font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .unfair-pills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        justify-content: flex-end;
+      }
+
+      .u-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(233, 168, 60, 0.3);
+        border-radius: 11px;
+        padding: 10px 15px;
+        color: #f8f6f0;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .u-num {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--gold);
+        background: rgba(233, 168, 60, 0.14);
+        padding: 2px 7px;
+        border-radius: 6px;
+      }
+
+      .u-plus {
+        color: var(--gold);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      /* Footer Bar */
+      .footer-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2px 10px 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-3);
+      }
+
+      .footer-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-pin {
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        background: var(--palm);
+        display: grid;
+        place-items: center;
+      }
+
+      .footer-left {
+        direction: ltr;
+        letter-spacing: 1.1px;
+        font-size: 10.5px;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="slide">
+      <div class="frame"></div>
+
+      <!-- Header Card -->
+      <header class="header-card">
+        <div class="header-right">
+          <div class="target-badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#e9a83c" stroke-width="1.9" />
+              <circle cx="12" cy="12" r="5" stroke="#e9a83c" stroke-width="1.6" opacity="0.8" />
+              <circle cx="12" cy="12" r="2.2" fill="#e9a83c" />
+            </svg>
+          </div>
+          <div class="title-block">
+            <div class="eyebrow">COMPETITIVE ANALYSIS // REAL PLATFORMS VS. SEERAT HAJAR</div>
+            <h1>
+              المقارنة مع المنصات الفعلية — لماذا تتفوق
+              <span class="brand-hl">سيرة هجر</span>؟
+            </h1>
+            <p>سلبية واحدة جوهرية في كل منصة منافسة مقابل نقطة تفوّق منصتنا</p>
+          </div>
+        </div>
+
+        <div class="legend-pills">
+          <div class="legend-pill weak">
+            <span>✕</span>
+            <span>سلبية المنصة</span>
+          </div>
+          <div class="legend-pill win">
+            <span>✓</span>
+            <span>تفوّق سيرة هجر</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3-Column Header -->
+      <div class="cols-grid">
+        <div class="col-head comp">التطبيق / المنصة المنافسة</div>
+        <div class="col-head weak">✕ السلبية الرئيسية</div>
+        <div class="col-head win">✓ بماذا تتفوق سيرة هجر؟</div>
+      </div>
+
+      <!-- 4 Competitor Rows -->
+      <section class="rows-stack">
+        <!-- Row 1: StoryCorps -->
+        <article class="comp-row">
+          <div class="cell cell-comp">
+            <div class="comp-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+            </div>
+            <div class="comp-meta">
+              <div class="comp-name">تطبيق StoryCorps</div>
+              <div class="comp-sub">توثيق المقابلات الصوتية والأرشيف العام</div>
+            </div>
+          </div>
+
+          <div class="cell cell-weak">
+            <div class="status-dot weak">✕</div>
+            <div class="cell-text">
+              النشر عام افتراضياً وبحد ٤٥ دقيقة، ولا يدعم اللهجات المحلية أو موافقة العائلة متعددة النطاقات
+            </div>
+          </div>
+
+          <div class="cell cell-win">
+            <div class="status-dot win">✓</div>
+            <div class="cell-text">
+              موافقة مستنيرة بحضور شاهد وتشفير (Fernet) وسحب فوري، مع ربط مباشر <strong>بخريطة الأحساء</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2: Historypin & izi.TRAVEL -->
+        <article class="comp-row">
+          <div class="cell cell-comp">
+            <div class="comp-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                <line x1="9" x2="9" y1="3" y2="18" />
+                <line x1="15" x2="15" y1="6" y2="21" />
+              </svg>
+            </div>
+            <div class="comp-meta">
+              <div class="comp-name">منصتا Historypin و izi.TRAVEL</div>
+              <div class="comp-sub">خرائط تفاعلية ومسارات صوتية سياحية</div>
+            </div>
+          </div>
+
+          <div class="cell cell-weak">
+            <div class="status-dot weak">✕</div>
+            <div class="cell-text">
+              تعرض مواقع سياحية وصوراً ثابتة دون استخلاص ذكي للكيانات أو اعتماد لغوي من أهل المكان
+            </div>
+          </div>
+
+          <div class="cell cell-win">
+            <div class="status-dot win">✓</div>
+            <div class="cell-text">
+              تحليل آلي عبر Silero VAD وعلّام لاستخراج الأماكن والمفردات، واعتماد مزدوج <strong>كعقدة موثّقة</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3: Remento & Storyworth -->
+        <article class="comp-row">
+          <div class="cell cell-comp">
+            <div class="comp-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </div>
+            <div class="comp-meta">
+              <div class="comp-name">منصتا Remento و Storyworth</div>
+              <div class="comp-sub">تدوين قصص العائلة وتحويلها لكتب مطبوعة</div>
+            </div>
+          </div>
+
+          <div class="cell cell-weak">
+            <div class="status-dot weak">✕</div>
+            <div class="cell-text">
+              مصممة لرسائل وكتب عائلية مغلقة بالإنجليزية ولا تصلح للجمع الميداني أو توثيق المتاحف
+            </div>
+          </div>
+
+          <div class="cell cell-win">
+            <div class="status-dot win">✓</div>
+            <div class="cell-text">
+              تطبيق «سفير التراث» يعمل <strong>دون إنترنت</strong> في الميدان، مع تصدير معياري <strong>CIDOC-CRM</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 4: General transcription / public video platforms -->
+        <article class="comp-row">
+          <div class="cell cell-comp">
+            <div class="comp-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="14" x="3" y="5" rx="2" />
+                <path d="M7 15h4M15 15h2M7 11h2M13 11h4" />
+              </svg>
+            </div>
+            <div class="comp-meta">
+              <div class="comp-name">أدوات التفريغ العامة و YouTube</div>
+              <div class="comp-sub">نشر صوتي وتفريغ آلي عام بلا تخصص تراثي</div>
+            </div>
+          </div>
+
+          <div class="cell cell-weak">
+            <div class="status-dot weak">✕</div>
+            <div class="cell-text">
+              تفريغ عام يُسقط المفردات الحساوية، وتنشر الصوت الخام بلا حوكمة تحمي كبار السن من الاستغلال
+            </div>
+          </div>
+
+          <div class="cell cell-win">
+            <div class="status-dot win">✓</div>
+            <div class="cell-text">
+              نموذج <strong>Whisper LoRA</strong> مدرّب على اللهجة الحساوية ومعجم ١٢ مكوّناً لليونسكو بلا كشف للصوت الخام
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Bottom Unfair Advantage Banner -->
+      <section class="unfair-banner">
+        <div class="unfair-right">
+          <div class="unfair-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3z" fill="rgba(233,168,60,0.22)" />
+            </svg>
+          </div>
+          <div class="unfair-labels">
+            <div class="unfair-eyebrow">الميزة الحصرية لـ سيرة هجر // UNFAIR ADVANTAGE</div>
+            <div class="unfair-title">التكامل الثلاثي الأول من نوعه:</div>
+          </div>
+        </div>
+
+        <div class="unfair-pills">
+          <div class="u-pill">
+            <span class="u-num">01</span>
+            <span>تعرّف صوتي باللهجة الحساوية + علّام</span>
+          </div>
+          <span class="u-plus">+</span>
+          <div class="u-pill">
+            <span class="u-num">02</span>
+            <span>خريطة واحة الأحساء + CIDOC-CRM</span>
+          </div>
+          <span class="u-plus">+</span>
+          <div class="u-pill">
+            <span class="u-num">03</span>
+            <span>موافقة بشاهد وتشفير وحق السحب</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer-bar">
+        <div class="footer-right">
+          <div class="footer-pin">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                fill="#e9a83c"
+              />
+              <circle cx="12" cy="9" r="2.7" fill="#1f4d3a" />
+            </svg>
+          </div>
+          <span>مشروع سيرة هجر (SEERAT HAJAR) ♦ من الحكاية الشفهية إلى عقدة ثقافية موثّقة</span>
+        </div>
+        <div class="footer-left">COMPETITIVE ANALYSIS · AL-AHSA ORAL HERITAGE PLATFORM</div>
+      </footer>
+    </main>
+  </body>
+</html>

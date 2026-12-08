@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "127.0.0.1", "--port", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "api-e2e",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "127.0.0.1", "--port", "8001"],
+      "env": {
+        "DATABASE_URL": "sqlite:///C:/Users/imort/AppData/Local/Temp/claude/s/657630655926/scratchpad/e2e/e2e.db",
+        "STORAGE_DIR": "C:/Users/imort/AppData/Local/Temp/claude/s/657630655926/scratchpad/e2e/storage",
+        "HF_HUB_OFFLINE": "1",
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "port": 8001
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "web", "run", "dev", "--", "--host", "127.0.0.1"],
+      "port": 5173
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+.expo/
+web-build/
+
+# Runtime data: audio, database, keys — never commit
+backend/storage/
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+backend/.env
+*.egg-info/
+ml/data/
+ml/output/
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+.vercel
+.env*
+!.env.example
